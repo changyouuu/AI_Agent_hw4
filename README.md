@@ -2,7 +2,11 @@
 
 這是 PaperLens 的期末程式分支。作業文件隨 LMS 的期末交付 ZIP 提供。以下保留各階段的測試時間點。
 
-2026-12-25 在 Windows 解壓 v1.2.1 後重跑基本公式、流程及 23 項核心測試。Streamlit AppTest 使用 HTTP 固定回覆，13 項檢查通過。重跑紀錄見 `evaluation/windows-v11-ui.json` 及 `evaluation/windows-v12-ui.json`。另以本機 qwen3:4b 實跑 4 篇論文，2 篇有採納步驟、2 篇需指定方法章節或頁碼。結果與 trace 見 `evaluation/windows-live-results.json` 及 `evaluation/windows-live-trace/`。人工品質評分及本版 Podman 重啟驗收待完成。
+2026-12-25 在 Windows 解壓 v1.2.1 後重跑基本公式、流程及 23 項核心測試。Streamlit AppTest 使用 HTTP 固定回覆，13 項檢查通過。重跑紀錄見 `evaluation/windows-v11-ui.json` 及 `evaluation/windows-v12-ui.json`。另以本機 qwen3:4b 實跑 4 篇論文，2 篇有採納步驟、2 篇需指定方法章節或頁碼。結果與 trace 見 `evaluation/windows-live-results.json` 及 `evaluation/windows-live-trace/`。
+
+## v1.2.1 期末複驗
+
+Podman 重新建置後以 qwen3:4b 分析 GraphSAGE，得到 8 個步驟及 4 則追問陳述。重啟應用容器後，原始 PDF、分析、對話及執行紀錄均一致。Windows 指定頁碼重試後，SimCLR 取得 6 個步驟，Garland 仍無可驗證步驟。獨立人工評分未完成。詳見[實測紀錄與引文核對](evaluation/hw4-final/README.md)。下方歷史紀錄的驗收狀態以當時版本為準。
 
 用本機 Ollama 整理英文論文的 What、Why、How，逐項查看英文引文與 PDF 實際頁碼。可以針對方法步驟追問，或從整篇公式索引查看候選算式和 PDF 原圖。
 

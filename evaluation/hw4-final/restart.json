@@ -1,0 +1,51 @@
+{
+  "image": "99c8fa7a0d619813a4704b9d0a437db9e8858883b24e15c8a2454dd7857326f3",
+  "model": "qwen3:4b",
+  "volume": "paperlens-hw4-data",
+  "before": {
+    "health": "ok",
+    "start": "2026-12-25 02:14:51.199190049 +0800 CST",
+    "data": {
+      "papers": {
+        "count": 1,
+        "sha256": "9e24d9f860f20839dee3b4e329f18f945bb7c7e42b83e5ebe6ce4d4d6d134025"
+      },
+      "chats": {
+        "count": 1,
+        "sha256": "886392581ac54126abb993cbcd72c25536dc9d65009ab1526526c6321c69de8c"
+      },
+      "analysis_runs": {
+        "count": 1,
+        "sha256": "7835aad888b8a60e6ce924dc2b9ce8afff677b2a651eb6074ac78031a427bdd6"
+      },
+      "traces": {
+        "count": 3,
+        "sha256": "dc3082e8dc8c925ecda77eeecc2beae62f3f79c4a148279741ea8374e0869999"
+      },
+      "pdf": "e1f354eb12011cde24af1eb500d72463fc971b09d26b55688c7f918a86e31ce8"
+    }
+  },
+  "after": {
+    "health": "ok",
+    "start": "2026-12-25 04:37:39.265364361 +0800 CST",
+    "data": {
+      "papers": {
+        "count": 1,
+        "sha256": "9e24d9f860f20839dee3b4e329f18f945bb7c7e42b83e5ebe6ce4d4d6d134025"
+      },
+      "chats": {
+        "count": 1,
+        "sha256": "886392581ac54126abb993cbcd72c25536dc9d65009ab1526526c6321c69de8c"
+      },
+      "analysis_runs": {
+        "count": 1,
+        "sha256": "7835aad888b8a60e6ce924dc2b9ce8afff677b2a651eb6074ac78031a427bdd6"
+      },
+      "traces": {
+        "count": 3,
+        "sha256": "dc3082e8dc8c925ecda77eeecc2beae62f3f79c4a148279741ea8374e0869999"
+      },
+      "pdf": "e1f354eb12011cde24af1eb500d72463fc971b09d26b55688c7f918a86e31ce8"
+    }
+  }
+}
