@@ -1,0 +1,466 @@
+[
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Controller",
+    "tool": "start_analysis",
+    "elapsed_s": 0.0,
+    "calls": 0,
+    "model": "qwen3:4b",
+    "restriction": null,
+    "retry": false
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Controller",
+    "tool": "locate_by_heading",
+    "elapsed_s": 0.0,
+    "calls": 0,
+    "fragments": [
+      {
+        "id": 28,
+        "page": 2
+      }
+    ]
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Retrieval",
+    "tool": "keyword_and_tfidf",
+    "elapsed_s": 0.0,
+    "calls": 0,
+    "scope": "方法章節",
+    "fragments": [
+      {
+        "id": 29,
+        "page": 2
+      },
+      {
+        "id": 31,
+        "page": 2
+      },
+      {
+        "id": 33,
+        "page": 2
+      },
+      {
+        "id": 37,
+        "page": 2
+      },
+      {
+        "id": 39,
+        "page": 2
+      },
+      {
+        "id": 42,
+        "page": 3
+      },
+      {
+        "id": 44,
+        "page": 3
+      },
+      {
+        "id": 48,
+        "page": 3
+      }
+    ]
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Method Analysis",
+    "tool": "steps",
+    "elapsed_s": 7.766,
+    "calls": 1,
+    "status": "ok",
+    "usage": {
+      "prompt_tokens": 1385,
+      "completion_tokens": 549
+    }
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_quote",
+    "elapsed_s": 7.766,
+    "calls": 1,
+    "label": "0.what",
+    "id": 37,
+    "page": 2,
+    "exact": true,
+    "reason": "source_found"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_quote",
+    "elapsed_s": 7.766,
+    "calls": 1,
+    "label": "0.why",
+    "id": 37,
+    "page": 2,
+    "exact": true,
+    "reason": "source_found"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_reason",
+    "elapsed_s": 7.766,
+    "calls": 1,
+    "label": "0.why",
+    "page": 2,
+    "status": "no_explicit_reason_marker"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_quote",
+    "elapsed_s": 7.766,
+    "calls": 1,
+    "label": "0.how",
+    "id": 37,
+    "page": 2,
+    "exact": true,
+    "reason": "source_found"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_quote",
+    "elapsed_s": 7.766,
+    "calls": 1,
+    "label": "1.what",
+    "id": 42,
+    "page": 3,
+    "exact": true,
+    "reason": "source_found"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_quote",
+    "elapsed_s": 7.766,
+    "calls": 1,
+    "label": "1.why",
+    "id": 42,
+    "page": 3,
+    "exact": true,
+    "reason": "source_found"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_reason",
+    "elapsed_s": 7.766,
+    "calls": 1,
+    "label": "1.why",
+    "page": 3,
+    "status": "no_explicit_reason_marker"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_quote",
+    "elapsed_s": 7.766,
+    "calls": 1,
+    "label": "1.how",
+    "id": 42,
+    "page": 3,
+    "exact": true,
+    "reason": "source_found"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "normalize_traditional",
+    "elapsed_s": 7.766,
+    "calls": 1,
+    "label": "1.how"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_quote",
+    "elapsed_s": 7.766,
+    "calls": 1,
+    "label": "2.what",
+    "id": 44,
+    "page": 3,
+    "exact": true,
+    "reason": "source_found"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_quote",
+    "elapsed_s": 7.766,
+    "calls": 1,
+    "label": "2.why",
+    "id": 44,
+    "page": 3,
+    "exact": true,
+    "reason": "source_found"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_reason",
+    "elapsed_s": 7.782,
+    "calls": 1,
+    "label": "2.why",
+    "page": 3,
+    "status": "no_explicit_reason_marker"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_quote",
+    "elapsed_s": 7.782,
+    "calls": 1,
+    "label": "2.how",
+    "id": 44,
+    "page": 3,
+    "exact": true,
+    "reason": "source_found"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_quote",
+    "elapsed_s": 7.782,
+    "calls": 1,
+    "label": "3.what",
+    "id": 48,
+    "page": 3,
+    "exact": true,
+    "reason": "source_found"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_quote",
+    "elapsed_s": 7.782,
+    "calls": 1,
+    "label": "3.why",
+    "id": 48,
+    "page": 3,
+    "exact": true,
+    "reason": "source_found"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_reason",
+    "elapsed_s": 7.782,
+    "calls": 1,
+    "label": "3.why",
+    "page": 3,
+    "status": "no_explicit_reason_marker"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_quote",
+    "elapsed_s": 7.782,
+    "calls": 1,
+    "label": "3.how",
+    "id": 48,
+    "page": 3,
+    "exact": true,
+    "reason": "source_found"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_support",
+    "elapsed_s": 9.282,
+    "calls": 2,
+    "status": "ok",
+    "usage": {
+      "prompt_tokens": 1788,
+      "completion_tokens": 54
+    }
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "support_result",
+    "elapsed_s": 9.282,
+    "calls": 2,
+    "checked": [
+      "0.what",
+      "0.how",
+      "1.what",
+      "1.how",
+      "2.what",
+      "2.how",
+      "3.what",
+      "3.how"
+    ],
+    "supported": [
+      "0.what",
+      "0.how",
+      "1.what",
+      "1.how",
+      "2.what",
+      "2.how",
+      "3.what",
+      "3.how"
+    ]
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Retrieval",
+    "tool": "keyword_and_tfidf",
+    "elapsed_s": 9.282,
+    "calls": 2,
+    "scope": "同篇全文（補足欄位，Why 可跨章）",
+    "fragments": [
+      {
+        "id": 29,
+        "page": 2
+      },
+      {
+        "id": 31,
+        "page": 2
+      },
+      {
+        "id": 33,
+        "page": 2
+      },
+      {
+        "id": 36,
+        "page": 2
+      },
+      {
+        "id": 37,
+        "page": 2
+      },
+      {
+        "id": 42,
+        "page": 3
+      },
+      {
+        "id": 44,
+        "page": 3
+      },
+      {
+        "id": 48,
+        "page": 3
+      }
+    ]
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Method Analysis",
+    "tool": "repair_steps",
+    "elapsed_s": 12.047,
+    "calls": 3,
+    "status": "ok",
+    "usage": {
+      "prompt_tokens": 1841,
+      "completion_tokens": 151
+    }
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_quote",
+    "elapsed_s": 12.047,
+    "calls": 3,
+    "label": "0.why",
+    "id": 37,
+    "page": 2,
+    "exact": true,
+    "reason": "source_found"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_reason",
+    "elapsed_s": 12.047,
+    "calls": 3,
+    "label": "0.why",
+    "page": 2,
+    "status": "no_explicit_reason_marker"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_quote",
+    "elapsed_s": 12.047,
+    "calls": 3,
+    "label": "1.why",
+    "id": 42,
+    "page": 3,
+    "exact": true,
+    "reason": "source_found"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_reason",
+    "elapsed_s": 12.047,
+    "calls": 3,
+    "label": "1.why",
+    "page": 3,
+    "status": "no_explicit_reason_marker"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_quote",
+    "elapsed_s": 12.047,
+    "calls": 3,
+    "label": "2.why",
+    "id": 44,
+    "page": 3,
+    "exact": true,
+    "reason": "source_found"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_reason",
+    "elapsed_s": 12.047,
+    "calls": 3,
+    "label": "2.why",
+    "page": 3,
+    "status": "no_explicit_reason_marker"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_quote",
+    "elapsed_s": 12.047,
+    "calls": 3,
+    "label": "3.why",
+    "id": 48,
+    "page": 3,
+    "exact": true,
+    "reason": "source_found"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Evidence Verification",
+    "tool": "check_reason",
+    "elapsed_s": 12.047,
+    "calls": 3,
+    "label": "3.why",
+    "page": 3,
+    "status": "no_explicit_reason_marker"
+  },
+  {
+    "task": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+    "agent": "Controller",
+    "tool": "stop",
+    "elapsed_s": 12.047,
+    "calls": 3,
+    "reason": "方法整理完成",
+    "verified_steps": 4,
+    "accepted_counts": {
+      "what": 4,
+      "why": 0,
+      "how": 4
+    }
+  }
+]

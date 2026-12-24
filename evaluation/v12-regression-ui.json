@@ -1,0 +1,29 @@
+{
+  "status": "pass",
+  "streamlit": "1.45.1",
+  "mode": "Streamlit AppTest + local HTTP fixture; not real model/Podman",
+  "http_tasks": [
+    "steps",
+    "check_support",
+    "repair_steps",
+    "check_support",
+    "answer",
+    "answer",
+    "check_support",
+    "steps",
+    "check_support",
+    "repair_steps",
+    "check_support"
+  ],
+  "checks": [
+    "local-only model list",
+    "analyze/metrics/trace",
+    "follow-up",
+    "reanalysis and history",
+    "original/ formula view",
+    "two-paper isolation",
+    "confirmation/deletion",
+    "restart",
+    "offline sample import and original/formula view"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "mode": "Streamlit AppTest + actual local HTTP fixture; not real LLM",
+  "checks": [
+    "invalid HTTP envelope: no UI crash, failure trace committed",
+    "real HTTP verification payload contains selected step; chat trace linked",
+    "sample PDF corruption detected and re-import restores verified bytes",
+    "GraphSAGE Eq(2) search exposes reconstruction and original crop"
+  ],
+  "http_events": [
+    "invalid_envelope",
+    "invalid_envelope",
+    "steps",
+    "check_support",
+    "repair_steps",
+    "check_support",
+    "answer",
+    "answer",
+    "selected_step_checked",
+    "check_support"
+  ]
+}

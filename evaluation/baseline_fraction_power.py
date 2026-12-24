@@ -1,0 +1,459 @@
+"""Local formula inspection from the PDF's glyph geometry."""
+from io import BytesIO
+import re
+from statistics import median
+
+import pdfplumber
+from pdfminer.encodingdb import name2unicode
+from pdfminer.pdfexceptions import PDFException
+from pdfminer.pdftypes import resolve1
+from pdfminer.psparser import PSLiteral, literal_name
+
+
+OPERATORS = re.compile(r"[=≠≈≃≡≤≥∑∏∫√∂∇∞±×÷→∥⋅]|\(cid:\d+\)")
+EQUATION_NUMBER = re.compile(r"\(\d+(?:\.\d+)*[a-z]?\)\s*$", re.I)
+RELATION = {"=", "≈", "≃", "≡", "≤", "≥"}
+CID = re.compile(r"\(cid:(\d+)\)")
+TEX_GLYPHS = {
+    name + variant: symbol
+    for name, symbol in (("summation", "∑"), ("product", "∏"), ("integral", "∫"))
+    for variant in ("text", "display")
+}
+TEX_GLYPHS.update({"parenleftBig": "(", "parenrightBig": ")", "bardbl": "∥",
+                   "lscript": "ℓ", "angbracketleft": "⟨", "angbracketright": "⟩"})
+FUNCTIONS = {"sin", "cos", "tan", "exp", "log", "lim", "min", "max", "det", "arg"}
+
+
+def type1_glyph_maps(page):
+    """Read each embedded Type 1 font's own glyph names, without guessing CID values."""
+    resources = resolve1(page.page_obj.resources)
+    if not isinstance(resources, dict):
+        return {}
+    fonts = resolve1(resources.get("Font", {}))
+    if not isinstance(fonts, dict):
+        return {}
+    maps = {}
+    for reference in fonts.values():
+        font = resolve1(reference)
+        if not isinstance(font, dict):
+            continue
+        family = font.get("BaseFont")
+        subtype = font.get("Subtype")
+        if not isinstance(family, PSLiteral) or not isinstance(subtype, PSLiteral):
+            continue
+        if literal_name(subtype) != "Type1":
+            continue
+        mapping = {}
+        descriptor = resolve1(font.get("FontDescriptor", {}))
+        file = resolve1(descriptor.get("FontFile")) if isinstance(descriptor, dict) else None
+        if file is not None:
+            header = file.get_data().split(b"eexec", 1)[0]
+            for code, glyph in re.findall(rb"\bdup\s+(\d+)\s+/([A-Za-z0-9_.]+)\s+put\b", header):
+                mapping[int(code)] = glyph.decode("ascii")
+        encoding = resolve1(font.get("Encoding"))
+        if isinstance(encoding, dict):
+            code = 0
+            for item in resolve1(encoding.get("Differences", [])):
+                if isinstance(item, int):
+                    code = item
+                elif isinstance(item, PSLiteral):
+                    mapping[code] = literal_name(item)
+                    code += 1
+        maps[literal_name(family)] = mapping
+    return maps
+
+
+def resolved_glyphs(page):
+    chars = [c for c in page.chars if c["text"].strip()]
+    if not any(CID.fullmatch(c["text"]) for c in chars):
+        return chars
+    try:
+        maps = type1_glyph_maps(page)
+    except (PDFException, ValueError, OSError):
+        # A broken font stream must not disable the page preview.
+        return chars
+    resolved = []
+    for char in chars:
+        cid = CID.fullmatch(char["text"])
+        glyph = maps.get(char["fontname"], {}).get(int(cid[1])) if cid else None
+        # MathTime's small delimiter pair has control-code glyph names.
+        # Match both the font and its embedded glyph name.
+        if char["fontname"].split("+")[-1] == "MT2EXA" and glyph in {"NUL", "SOH"}:
+            char = dict(char, text={"NUL": "(", "SOH": ")"}[glyph], displaced_delimiter=True)
+            resolved.append(char)
+            continue
+        if glyph:
+            try:
+                symbol = TEX_GLYPHS.get(glyph) or name2unicode(glyph)
+            except KeyError:
+                symbol = None
+            if symbol and len(symbol) == 1 and symbol.isprintable():
+                char = dict(char, text=symbol)
+        resolved.append(char)
+    return resolved
+
+
+def bounds(chars):
+    return (min(c["x0"] for c in chars), min(c["top"] for c in chars),
+            max(c["x1"] for c in chars), max(c["bottom"] for c in chars))
+
+
+def expression(chars, baseline, size, *, script_offset=.12, depth=0):
+    """Recover small, vertically offset glyph groups as explicit scripts."""
+    output = []
+    groups = {}
+    last = None
+
+    def flush():
+        for script, group in groups.items():
+            main_size = max(c["size"] for c in group)
+            main_base = median(c["bottom"] for c in group if c["size"] >= .88 * main_size)
+            if depth < 2 and main_size < .9 * size:
+                value = expression(group, main_base, main_size, script_offset=script_offset, depth=depth+1)
+            else:
+                value = "".join(c["text"] for c in group)
+            output.append(script + "{" + value + "}")
+        groups.clear()
+
+    for char in sorted(chars, key=lambda c: (c["x0"], c["top"])):
+        value = char["text"]
+        shift = char["bottom"] - baseline
+        marker = ""
+        if char["size"] <= .86 * size and abs(shift) > script_offset * size:
+            marker = "^" if shift < 0 else "_"
+        if marker:
+            groups.setdefault(marker, []).append(char)
+            last = char
+            continue
+        flush()
+        if last and char["x0"] - last["x1"] > .27 * size:
+            output.append(" ")
+        output.append(value)
+        last = char
+    flush()
+    return "".join(output).strip()
+
+
+def text_rows(page):
+    words = page.extract_words(return_chars=True)
+    rows = []
+    for word in sorted(words, key=lambda w: (w["top"], w["x0"])):
+        if not rows or word["top"] - rows[-1][0]["top"] > 3:
+            rows.append([])
+        rows[-1].append(word)
+    for row in rows:
+        segment = []
+        for word in sorted(row, key=lambda w: w["x0"]):
+            if segment and word["x0"] - segment[-1]["x1"] > 27:
+                yield segment
+                segment = []
+            segment.append(word)
+        if segment:
+            yield segment
+
+
+def fraction_side(chars, bar, *, above):
+    """Find the baseline next to the bar and retain its smaller script glyphs."""
+    if above:
+        eligible = [c for c in chars if c["top"] < bar and c["bottom"] <= bar + 1]
+    else:
+        eligible = [c for c in chars if c["bottom"] > bar + 2
+                    and (c["top"] >= bar - 3 or
+                         (c["text"] == "√" and c["top"] >= bar - .8 * c["size"]))]
+    if not eligible:
+        return [], ""
+    size = max(c["size"] for c in eligible)
+    main = [c for c in eligible if c["size"] >= .88 * size]
+    if not above:
+        main = [c for c in main if c["top"] >= bar] or main
+    anchor = (max if above else min)(c["bottom"] for c in main)
+    selected = [c for c in eligible if abs(c["bottom"] - anchor) <= .28 * size
+                or (c["size"] < .88 * size and abs(c["bottom"] - anchor) <= .85 * size)
+                or (not above and c["top"] < bar
+                    and (CID.fullmatch(c["text"]) or c["text"] in "∑∏∫√"))]
+    if not selected:
+        return [], ""
+    return selected, expression(selected, anchor, size, script_offset=.08)
+
+
+def label_at(labels, right, top, tolerance):
+    adjacent = [item for item in labels if 0 <= item[0] - right <= 240
+                and abs(item[1] - top) <= tolerance]
+    return min(adjacent)[2] if adjacent else ""
+
+
+def fraction_prefix(chars, left, bar):
+    """Capture an adjacent assignment ending at the fraction, inside its line."""
+    equals = [c for c in chars if c["text"] in {"=", "≈", "≃"}
+              and 0 <= left - c["x1"] <= 1.75 * c["size"]
+              and c["top"] <= bar <= c["bottom"] + .1 * c["size"]]
+    if not equals:
+        return "", None
+    anchor = max(equals, key=lambda c: c["x1"])
+    size, base = anchor["size"], anchor["bottom"]
+    line = [c for c in chars if left - 205 <= c["x0"] and c["x1"] <= anchor["x1"] + .1
+            and c["top"] >= anchor["top"] - .65 * size and c["bottom"] <= base + .35 * size
+            and (abs(c["bottom"] - base) <= .16 * size or c["size"] <= .86 * size)]
+    selected = []
+    start = anchor["x1"]
+    for char in sorted(line, key=lambda c: c["x0"], reverse=True):
+        if start - char["x1"] > 1.35 * size:
+            break
+        selected.append(char)
+        start = char["x0"]
+    if len(selected) < 2:
+        return "", None
+    text = expression(selected, base, size, script_offset=.08)
+    if not text.endswith(("=", "≈", "≃")) or any(
+        word.casefold() not in FUNCTIONS and word.casefold() != "softmax"
+        for word in re.findall(r"\b[A-Za-z]{3,}\b", re.sub(r"\{[^}]*\}", "", text))
+    ):
+        return "", None
+    return text, bounds(selected)
+
+
+def stacked_fractions(page, chars, labels):
+    """Associate a drawn horizontal bar with nearby, horizontally aligned glyphs."""
+    fractions = []
+    rules = [*page.lines, *[r for r in page.rects if r["height"] <= 1.5]]
+    for rule in rules:
+        x0, x1, bar = rule["x0"], rule["x1"], rule["top"]
+        span = x1 - x0
+        if not 5 <= span <= 120 or rule["bottom"] - bar > 1.5:
+            continue
+        nearby = [c for c in chars if c["x0"] >= x0 - 2 and c["x1"] <= x1 + 2
+                  and c["top"] >= bar - 31 and c["bottom"] <= bar + 31]
+        num, numerator = fraction_side(nearby, bar, above=True)
+        den, denominator = fraction_side(nearby, bar, above=False)
+        if not num or not den:
+            continue
+        middle = (x0 + x1) / 2
+        sides = (num, den)
+        if any(abs((box[0] + box[2]) / 2 - middle) > max(3, .28 * span)
+               for box in map(bounds, sides)):
+            continue
+        if max(c["bottom"] for c in num) < bar - 12 or min(c["top"] for c in den) > bar + 12:
+            continue
+        if any(not re.search(r"\w", part) or len(part) > 75
+               or any(word.casefold() not in FUNCTIONS
+                      for word in re.findall(r"\b[A-Za-z]{3,}\b",
+                                            re.sub(r"\(cid:\d+\)|\{[^}]*\}", "", part)))
+               for part in (numerator, denominator)):
+            continue
+        lx, uy, rx, by = bounds(num + den)
+        prefix, prefix_box = fraction_prefix(chars, x0, bar)
+        needs_review = bool(CID.search(numerator + denominator + prefix))
+        box = (min(x0, lx), uy, max(x1, rx), by)
+        fraction = f"({numerator})/({denominator})"
+        result = dict(box=box, text=fraction, kind="分式候選",
+                      number=label_at(labels, x1, bar - 5, 4), needs_review=needs_review)
+        if prefix_box:
+            result["equation"] = prefix + " " + fraction
+            result["equation_box"] = (prefix_box[0], min(uy, prefix_box[1]), box[2], max(by, prefix_box[3]))
+        fractions.append(result)
+    return fractions
+
+
+def bounded_operators(chars, labels):
+    """Read compact bounds vertically aligned with a displayed operator."""
+    for op in chars:
+        if op["text"] not in {"∑", "∏", "∫"}:
+            continue
+        size = op["size"]
+        lower, upper = [], []
+        for char in chars:
+            if char["size"] >= .85 * size or not (
+                op["x0"] - .2 * size <= char["x0"]
+                and char["x1"] <= op["x1"] + .45 * size
+            ):
+                continue
+            if char["top"] >= op["bottom"] + .12 * size and char["top"] <= op["bottom"] + 1.5 * size:
+                lower.append(char)
+            elif char["bottom"] <= op["top"] + .3 * size and char["top"] >= op["top"] - 1.5 * size:
+                upper.append(char)
+        if not lower or not upper:
+            continue
+
+        def limit(group):
+            largest = max(c["size"] for c in group)
+            baseline = median(c["bottom"] for c in group if c["size"] >= .88 * largest)
+            return expression(group, baseline, largest, script_offset=.08)
+
+        down, up = limit(lower), limit(upper)
+        if not down or not up or max(len(down), len(up)) > 30:
+            continue
+        box = bounds([op, *lower, *upper])
+        yield dict(box=box, text=op["text"] + "_{" + down + "}^{" + up + "}",
+                   kind="上下限候選", number=label_at(labels, box[2], op["top"], size),
+                   needs_review=bool(CID.search(down + up)))
+
+
+def numbered_equations(page, chars, anchors, structured):
+    """Use right-margin equation numbers to recover content within the same column."""
+    middle = page.width / 2
+    right_starts = {}
+    for word in page.extract_words():
+        if middle + 1 <= word["x0"] <= middle + 22 and len(word["text"]) >= 2:
+            position = round(word["x0"])
+            right_starts[position] = right_starts.get(position, 0) + 1
+    dual = any(w["x0"] < middle for w in anchors) or max(right_starts.values(), default=0) >= 8
+
+    for anchor in anchors:
+        number = anchor["text"]
+        label_x = anchor["x0"]
+        if (label_x < middle and label_x < middle - 42) or (
+                label_x >= middle and label_x < page.width * .76):
+            continue
+        x_min = middle if dual and label_x >= middle else 0
+        base = anchor["bottom"]
+        size = anchor["bottom"] - anchor["top"]
+        lane = [c for c in chars if x_min <= c["x0"] and c["x1"] <= label_x - 2
+                and abs(c["bottom"] - base) <= .38 * size
+                and c["size"] >= .83 * size]
+        relations = [c for c in lane if c["text"] in RELATION]
+        if not relations or len(lane) < 3:
+            continue
+        lane.sort(key=lambda c: c["x0"])
+        # Exclude nearby prose and isolate the segment that contains a relation.
+        spans = [[]]
+        for char in lane:
+            if spans[-1] and char["x0"] - spans[-1][-1]["x1"] > 3.1 * size:
+                spans.append([])
+            spans[-1].append(char)
+        groups = [span for span in spans if any(c["text"] in RELATION for c in span)]
+        if not groups:
+            continue
+        main = max(groups, key=len)
+        if len(main) < 3:
+            continue
+        x0, top, x1, bottom = bounds(main)
+        original = next((item for item in structured if item.get("equation")
+                         and item["number"] == number and abs(item["box"][1] - top) <= 35
+                         and not item["needs_review"]), None)
+        if original:
+            continue
+        base = median(c["bottom"] for c in main)
+        size = median(c["size"] for c in main)
+        expanded = [c for c in chars if max(x_min, x0 - .3 * size) <= c["x0"]
+                    and c["x1"] <= min(label_x - 2, x1 + .9 * size)
+                    and (abs(c["bottom"] - base) <= .27 * size
+                         or (c.get("displaced_delimiter") and abs(c["bottom"] - base) <= .55 * size)
+                         or (c["size"] <= .86 * size and top - .75 * size <= c["top"]
+                             and c["bottom"] <= bottom + .8 * size))]
+        text = expression(expanded, base, size, script_offset=.06)
+        text = text.replace("ˆ", "\u0302").replace("ﬁ", "fi").replace("ﬂ", "fl")
+        text = text.rstrip(",.;")
+        if len(text) < 4 or len(re.findall(r"\b[A-Za-z]{4,}\b", text)) >= 6:
+            continue
+        stacked = [item for item in structured if item["kind"] == "分式候選"
+                   and x_min <= item["box"][0] < label_x
+                   and item["box"][2] <= label_x
+                   and item["box"][0] <= x1 + 2 * size
+                   and item["box"][2] >= x0
+                   and item["box"][1] <= bottom and item["box"][3] >= top]
+        if (len(stacked) == 1 and stacked[0]["number"] == number
+                and not stacked[0]["needs_review"] and stacked[0]["box"][0] > x0
+                and re.search(r"\b(?:softmax|sigmoid|log|exp)(?:[_^]\{[^{}]+\})*\s*$", text, re.I)):
+            text = text.rstrip() + "(" + stacked[0]["text"] + ")"
+        # Extend the crop for detached limits and delimiters. Don't flatten isolated
+        # off-baseline symbols into a confident one-line transcript.
+        outer = [c for c in chars if max(x_min, x0 - size) <= c["x0"]
+                 and c["x1"] <= min(label_x - 2, x1 + 2 * size)
+                 and top - 1.9 * size <= c["top"] and c["bottom"] <= bottom + 1.9 * size
+                 and (c["size"] <= .86 * size or CID.fullmatch(c["text"])
+                      or c["text"] in {"∑", "∏", "∫", "√"})]
+        neighbors = [other for other in anchors if other is not anchor
+                     and abs(other["x0"] - label_x) <= 10]
+        center = (anchor["top"] + anchor["bottom"]) / 2
+        outer = [c for c in outer if all(
+            abs((c["top"] + c["bottom"]) / 2 - center)
+            <= abs((c["top"] + c["bottom"] - other["top"] - other["bottom"]) / 2)
+            for other in neighbors)]
+        # Font-extension pieces can be encoded as ordinary letters in the PDF.
+        # Keep them inside the image region while marking the text as partial.
+        extensions = [c for c in chars if x0 <= c["x0"] <= x1 + 2 * size
+                      and top - 2.1 * size <= c["top"] and c["bottom"] <= bottom + 1.9 * size
+                      and c["fontname"].split("+")[-1] == "MT2EXA"
+                      and not c.get("displaced_delimiter")]
+        if any(char in extensions for char in expanded):
+            safe = [dict(c, text="□") if c in extensions else c for c in expanded]
+            text = expression(safe, base, size, script_offset=.06).rstrip(" ,.;")
+            text = text.replace("ˆ", "\u0302").replace("ﬁ", "fi").replace("ﬂ", "fl")
+        source = bounds([*expanded, *outer, *extensions, *anchor["chars"]])
+        extra = [item["box"] for item in stacked]
+        box = (min([source[0], *[b[0] for b in extra]]),
+               min([source[1], *[b[1] for b in extra]]),
+               max([source[2], *[b[2] for b in extra]]),
+               max([source[3], *[b[3] for b in extra]]))
+        missing_structure = any(c not in expanded for c in outer)
+        yield dict(box=box, equation_box=box, text=text, kind="編號公式", number=number,
+                   needs_review=bool(CID.search(text) or stacked or extensions or missing_structure))
+
+
+def candidates(page):
+    chars = resolved_glyphs(page)
+    regions = []
+    rows = list(text_rows(page))
+    anchors = [w for w in page.extract_words(return_chars=True)
+               if EQUATION_NUMBER.fullmatch(w["text"])]
+    labels = [(w["x0"], w["top"], w["text"]) for w in anchors]
+    for words in rows:
+        raw = " ".join(w["text"] for w in words)
+        if not OPERATORS.search(raw):
+            continue
+        main = [c for word in words for c in word["chars"] if c["text"].strip()]
+        size = median(c["size"] for c in main)
+        base = median(c["bottom"] for c in main if c["size"] >= .9 * size)
+        x0, top, x1, bottom = bounds(main)
+        selected = [c for c in chars if c["x0"] >= x0 - 1 and c["x1"] <= x1 + .75 * size
+                    and c["top"] >= top - .55 * size and c["bottom"] <= bottom + .45 * size
+                    and (abs(c["bottom"] - base) <= .14 * size or c["size"] <= .86 * size)]
+        if selected:
+            inline_number = EQUATION_NUMBER.search(raw)
+            text = expression(selected, base, size)
+            if not OPERATORS.search(text):
+                continue
+            if len(re.findall(r"\b[A-Za-z]{4,}\b", text)) >= 5 and not re.search(r"[=≠≈≃≤≥]", text):
+                continue
+            regions.append(dict(box=bounds(selected), text=text, needs_review=bool(CID.search(text)),
+                                kind="算式候選", number=(inline_number.group() if inline_number else
+                                    label_at(labels, x1, top, 3))))
+
+    structured = stacked_fractions(page, chars, labels) + list(bounded_operators(chars, labels))
+    structured.extend(numbered_equations(page, chars, anchors, structured))
+    complete_boxes = [item.get("equation_box", item["box"]) for item in structured
+                      if not item["needs_review"]]
+
+    def covered(box):
+        x0, top, x1, bottom = box
+        return any(left - 2 <= x0 and upper - 2 <= top
+                   and right + 2 >= x1 and lower + 2 >= bottom
+                   for left, upper, right, lower in complete_boxes)
+
+    regions = structured + [item for item in regions if not covered(item["box"])]
+    return sorted(regions, key=lambda item: (round(item["box"][1] / 4), item["box"][0]))
+
+
+def page_count(raw):
+    with pdfplumber.open(BytesIO(raw)) as pdf:
+        return len(pdf.pages)
+
+
+def index_formulas(raw):
+    with pdfplumber.open(BytesIO(raw)) as pdf:
+        return {page.page_number: candidates(page) for page in pdf.pages}
+
+
+def inspect_page(raw, number, region=None, *, render=False):
+    with pdfplumber.open(BytesIO(raw)) as pdf:
+        page = pdf.pages[number - 1]
+        if not render:
+            return candidates(page)
+        if region is not None:
+            x0, top, x1, bottom = region
+            left, upper, right, lower = page.bbox
+            page = page.crop((max(left, x0 - 12), max(upper, top - 12),
+                              min(right, x1 + 12), min(lower, bottom + 12)))
+        preview = BytesIO()
+        page.to_image(resolution=170 if region else 130).original.save(preview, format="PNG")
+        return preview.getvalue()

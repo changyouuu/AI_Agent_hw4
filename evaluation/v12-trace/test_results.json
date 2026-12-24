@@ -1,0 +1,44 @@
+{
+  "python": "3.12.16",
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "pdfplumber": "0.11.9",
+  "model": "fixture",
+  "cases": [
+    {
+      "sample": "A",
+      "columns": 1,
+      "status": "pass",
+      "analysis_calls": 4,
+      "analysis_s": 0.02,
+      "followup_calls": 3,
+      "followup_s": 0.0
+    },
+    {
+      "sample": "B",
+      "columns": 1,
+      "status": "pass",
+      "analysis_calls": 4,
+      "analysis_s": 0.014,
+      "followup_calls": 3,
+      "followup_s": 0.0
+    },
+    {
+      "sample": "C",
+      "columns": 2,
+      "status": "pass",
+      "analysis_calls": 4,
+      "analysis_s": 0.015,
+      "followup_calls": 3,
+      "followup_s": 0.0
+    },
+    {
+      "sample": "D",
+      "columns": 2,
+      "status": "pass",
+      "analysis_calls": 4,
+      "analysis_s": 0.014,
+      "followup_calls": 3,
+      "followup_s": 0.0
+    }
+  ]
+}

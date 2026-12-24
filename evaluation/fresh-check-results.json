@@ -1,0 +1,89 @@
+{
+  "total": 2,
+  "before": 0,
+  "after": 0,
+  "cases": [
+    {
+      "id": "U01",
+      "paper": "SGC",
+      "page": 4,
+      "number": "(9)",
+      "reference": "g∗x=U((U^{T}g)⊙(U^{T}x))=UĜU^{T}x",
+      "before": [
+        {
+          "text": "g x = U (U(cid:62)g) (U(cid:62)x) = UĜU(cid:62)x",
+          "needs_review": true
+        },
+        {
+          "text": "g x = U (U(cid:62)g) (U(cid:62)x) = UGU(cid:62)x, (9)",
+          "needs_review": true
+        },
+        {
+          "text": "(cid:62)",
+          "needs_review": true
+        },
+        {
+          "text": "(cid:62)",
+          "needs_review": true
+        },
+        {
+          "text": "(cid:62)",
+          "needs_review": true
+        }
+      ],
+      "before_pass": false,
+      "after": [
+        {
+          "text": "g x = U (U(cid:62)g) (U(cid:62)x) = UĜU(cid:62)x",
+          "needs_review": true
+        },
+        {
+          "text": "g x = U (U(cid:62)g) (U(cid:62)x) = UGU(cid:62)x, (9)",
+          "needs_review": true
+        },
+        {
+          "text": "(cid:62)",
+          "needs_review": true
+        },
+        {
+          "text": "(cid:62)",
+          "needs_review": true
+        },
+        {
+          "text": "(cid:62)",
+          "needs_review": true
+        }
+      ],
+      "after_pass": false
+    },
+    {
+      "id": "U02",
+      "paper": "MixHop",
+      "page": 3,
+      "number": "(3)",
+      "reference": "f(σ(ÂX)−σ(Â^{2}X))",
+      "before": [],
+      "before_pass": false,
+      "after": [
+        {
+          "text": "查看公式原圖",
+          "needs_review": true
+        }
+      ],
+      "after_pass": false
+    }
+  ],
+  "comparison_baseline": "previous HW3 submission",
+  "sample_status": "frozen post-fix check",
+  "sources": {
+    "SGC": {
+      "url": "https://proceedings.mlr.press/v97/wu19e/wu19e.pdf",
+      "sha256": "4931c982755617dbfebec28c5172131eb205603d5f022ac063ee047ef54e62f6"
+    },
+    "MixHop": {
+      "url": "https://proceedings.mlr.press/v97/abu-el-haija19a/abu-el-haija19a.pdf",
+      "sha256": "10bfc2ad45e1dc770812a8318fcc677504cf2cfc21b8dcdfc710e7e8fde3638e"
+    }
+  },
+  "metric": "Full equation after whitespace, trailing punctuation and transpose glyph normalization"
+}

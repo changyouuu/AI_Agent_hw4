@@ -1,0 +1,243 @@
+{
+  "model": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "python": "3.12.10",
+  "system": "Windows-11-10.0.26300-SP0",
+  "cases": [
+    {
+      "file": "GrapgSAGE.pdf",
+      "paper": "e1f354eb12011cde24af1eb500d72463fc971b09d26b55688c7f918a86e31ce8",
+      "summary": {
+        "paper_sha256": "e1f354eb12011cde24af1eb500d72463fc971b09d26b55688c7f918a86e31ce8",
+        "analysis_task_id": "77f96e3fa2fb49db9decf1d2ade4932f",
+        "analysis_version": 4,
+        "model": "qwen3:4b",
+        "parent_task_id": null,
+        "metric": "Post-verification accepted fields, not human-verified accuracy.",
+        "accepted_counts": {
+          "what": 8,
+          "why": 0,
+          "how": 8
+        },
+        "evidence_by_step": [
+          {
+            "what": {
+              "pdf_page": 3,
+              "fragment_id": 30
+            },
+            "how": {
+              "pdf_page": 3,
+              "fragment_id": 30
+            }
+          },
+          {
+            "what": {
+              "pdf_page": 4,
+              "fragment_id": 35
+            },
+            "how": {
+              "pdf_page": 4,
+              "fragment_id": 35
+            }
+          },
+          {
+            "what": {
+              "pdf_page": 4,
+              "fragment_id": 37
+            },
+            "how": {
+              "pdf_page": 4,
+              "fragment_id": 37
+            }
+          },
+          {
+            "what": {
+              "pdf_page": 4,
+              "fragment_id": 38
+            },
+            "how": {
+              "pdf_page": 4,
+              "fragment_id": 38
+            }
+          },
+          {
+            "what": {
+              "pdf_page": 4,
+              "fragment_id": 39
+            },
+            "how": {
+              "pdf_page": 4,
+              "fragment_id": 39
+            }
+          },
+          {
+            "what": {
+              "pdf_page": 4,
+              "fragment_id": 40
+            },
+            "how": {
+              "pdf_page": 4,
+              "fragment_id": 40
+            }
+          },
+          {
+            "what": {
+              "pdf_page": 5,
+              "fragment_id": 51
+            },
+            "how": {
+              "pdf_page": 5,
+              "fragment_id": 51
+            }
+          },
+          {
+            "what": {
+              "pdf_page": 6,
+              "fragment_id": 56
+            },
+            "how": {
+              "pdf_page": 6,
+              "fragment_id": 56
+            }
+          }
+        ],
+        "method_pages": [
+          3
+        ]
+      },
+      "issues": [],
+      "calls": 3,
+      "analysis_seconds": 111.593,
+      "total_seconds": 113.27,
+      "manual_review": "pending",
+      "needs_range": false
+    },
+    {
+      "file": "2002.05709v3.pdf",
+      "paper": "e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+      "summary": {
+        "paper_sha256": "e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+        "analysis_task_id": "b59e13315fab4133812f6287fee272d4",
+        "analysis_version": 4,
+        "model": "qwen3:4b",
+        "parent_task_id": null,
+        "metric": "Post-verification accepted fields, not human-verified accuracy.",
+        "accepted_counts": {
+          "what": 0,
+          "why": 0,
+          "how": 0
+        },
+        "evidence_by_step": [],
+        "method_pages": [
+          2
+        ]
+      },
+      "issues": [
+        "沒有通過繁中與方法原文檢查的步驟。可指定章節或頁碼重試一次。",
+        "候選步驟 1 缺少可驗證的 What，已略過"
+      ],
+      "calls": 2,
+      "analysis_seconds": 18.281,
+      "total_seconds": 22.316,
+      "manual_review": "pending",
+      "needs_range": true
+    },
+    {
+      "file": "TOPOS_Topological_Profiling_of_On_chain_Subgraphs_for_Cross_Chain_Forensics.pdf",
+      "paper": "c0c47eb065d0d899ae74938849e41d6f6adba3bdaa9eab4c168c3c10b2e6e36e",
+      "summary": {
+        "paper_sha256": "c0c47eb065d0d899ae74938849e41d6f6adba3bdaa9eab4c168c3c10b2e6e36e",
+        "analysis_task_id": "cf223ee1b42f4ce4a482b0e944c3d1bb",
+        "analysis_version": 4,
+        "model": "qwen3:4b",
+        "parent_task_id": null,
+        "metric": "Post-verification accepted fields, not human-verified accuracy.",
+        "accepted_counts": {
+          "what": 4,
+          "why": 0,
+          "how": 4
+        },
+        "evidence_by_step": [
+          {
+            "what": {
+              "pdf_page": 2,
+              "fragment_id": 37
+            },
+            "how": {
+              "pdf_page": 2,
+              "fragment_id": 37
+            }
+          },
+          {
+            "what": {
+              "pdf_page": 3,
+              "fragment_id": 42
+            },
+            "how": {
+              "pdf_page": 3,
+              "fragment_id": 42
+            }
+          },
+          {
+            "what": {
+              "pdf_page": 3,
+              "fragment_id": 44
+            },
+            "how": {
+              "pdf_page": 3,
+              "fragment_id": 44
+            }
+          },
+          {
+            "what": {
+              "pdf_page": 3,
+              "fragment_id": 48
+            },
+            "how": {
+              "pdf_page": 3,
+              "fragment_id": 48
+            }
+          }
+        ],
+        "method_pages": [
+          2
+        ]
+      },
+      "issues": [],
+      "calls": 3,
+      "analysis_seconds": 12.047,
+      "total_seconds": 12.647,
+      "manual_review": "pending",
+      "needs_range": false
+    },
+    {
+      "file": "Garland_Graph_Neural_Network-Based_Federated_Recommendation_With_Malicious_Security_via_Secret-Shared_Shuffle.pdf",
+      "paper": "5dfd23ff1b7dd118b198c6201264d66342c514bd59fd7a3dcf6d2a16d6e1fdae",
+      "summary": {
+        "paper_sha256": "5dfd23ff1b7dd118b198c6201264d66342c514bd59fd7a3dcf6d2a16d6e1fdae",
+        "analysis_task_id": "60b234453a3b444c8e4944529d8f9192",
+        "analysis_version": 4,
+        "model": "qwen3:4b",
+        "parent_task_id": null,
+        "metric": "Post-verification accepted fields, not human-verified accuracy.",
+        "accepted_counts": {
+          "what": 0,
+          "why": 0,
+          "how": 0
+        },
+        "evidence_by_step": [],
+        "method_pages": []
+      },
+      "issues": [
+        "請指定章節或 PDF 頁碼後再試一次"
+      ],
+      "calls": 1,
+      "analysis_seconds": 1.344,
+      "total_seconds": 8.935,
+      "manual_review": "pending",
+      "needs_range": true
+    }
+  ],
+  "human_scores": null,
+  "status": "actual local execution; human labels pending"
+}

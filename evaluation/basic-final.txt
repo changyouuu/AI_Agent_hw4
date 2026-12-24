@@ -1,0 +1,2 @@
+['x_{i}^{2} = 9', '(a+b)/(c)', '查看公式原圖', 'f(x) = x + 1', 'f(x) = x + 1']
+PASS: scripts, fraction, full page fallback, and region rendering

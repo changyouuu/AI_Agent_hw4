@@ -1,0 +1,1 @@
+PASS: 2 single-column + 2 double-column fixtures, 3 failure scenarios

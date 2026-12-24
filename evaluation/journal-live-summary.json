@@ -1,0 +1,511 @@
+{
+  "source": "Saved PaperLens results and latest completed analysis traces from the Podman data volume",
+  "audited_repository_revision": "fab9fc419681db3f329f8416921027f839e89f12",
+  "metric": "Fields accepted by the system; counts do not measure human-verified accuracy.",
+  "cases": [
+    {
+      "paper": "DMGCRL",
+      "sha256": "f2ef5ad330e3c66c5ebb0a050dc66150a56b5021bc34ef1156619a44e310a281",
+      "method_pages": [
+        6
+      ],
+      "accepted_counts": {
+        "what": 7,
+        "why": 4,
+        "how": 7
+      },
+      "evidence_by_step": [
+        {
+          "what": {
+            "pdf_page": 6,
+            "fragment_id": 77
+          },
+          "why": {
+            "pdf_page": 8,
+            "fragment_id": 107
+          },
+          "how": {
+            "pdf_page": 6,
+            "fragment_id": 77
+          }
+        },
+        {
+          "what": {
+            "pdf_page": 6,
+            "fragment_id": 79
+          },
+          "why": {
+            "pdf_page": 6,
+            "fragment_id": 79
+          },
+          "how": {
+            "pdf_page": 6,
+            "fragment_id": 79
+          }
+        },
+        {
+          "what": {
+            "pdf_page": 7,
+            "fragment_id": 87
+          },
+          "why": {
+            "pdf_page": 7,
+            "fragment_id": 87
+          },
+          "how": {
+            "pdf_page": 7,
+            "fragment_id": 87
+          }
+        },
+        {
+          "what": {
+            "pdf_page": 8,
+            "fragment_id": 96
+          },
+          "how": {
+            "pdf_page": 8,
+            "fragment_id": 96
+          }
+        },
+        {
+          "what": {
+            "pdf_page": 8,
+            "fragment_id": 107
+          },
+          "why": {
+            "pdf_page": 8,
+            "fragment_id": 107
+          },
+          "how": {
+            "pdf_page": 8,
+            "fragment_id": 107
+          }
+        },
+        {
+          "what": {
+            "pdf_page": 9,
+            "fragment_id": 131
+          },
+          "how": {
+            "pdf_page": 9,
+            "fragment_id": 131
+          }
+        },
+        {
+          "what": {
+            "pdf_page": 10,
+            "fragment_id": 136
+          },
+          "how": {
+            "pdf_page": 10,
+            "fragment_id": 136
+          }
+        }
+      ],
+      "model_calls": 4,
+      "elapsed_seconds": 422.006,
+      "workflow": [
+        {
+          "agent": "Controller",
+          "tool": "locate_by_heading",
+          "fragments": [
+            {
+              "id": 76,
+              "page": 6
+            }
+          ],
+          "calls": 0,
+          "elapsed_s": 16.685
+        },
+        {
+          "agent": "Retrieval",
+          "tool": "keyword_and_tfidf",
+          "scope": "\u65b9\u6cd5\u7ae0\u7bc0",
+          "fragments": [
+            {
+              "id": 77,
+              "page": 6
+            },
+            {
+              "id": 79,
+              "page": 6
+            },
+            {
+              "id": 87,
+              "page": 7
+            },
+            {
+              "id": 96,
+              "page": 8
+            },
+            {
+              "id": 107,
+              "page": 8
+            },
+            {
+              "id": 117,
+              "page": 9
+            },
+            {
+              "id": 131,
+              "page": 9
+            },
+            {
+              "id": 136,
+              "page": 10
+            }
+          ],
+          "calls": 0,
+          "elapsed_s": 16.686
+        },
+        {
+          "agent": "Method Analysis",
+          "tool": "steps",
+          "status": "ok",
+          "usage": {
+            "prompt_tokens": 2264,
+            "completion_tokens": 1270
+          },
+          "calls": 1,
+          "elapsed_s": 214.71
+        },
+        {
+          "agent": "Evidence Verification",
+          "tool": "check_support",
+          "status": "ok",
+          "usage": {
+            "prompt_tokens": 5429,
+            "completion_tokens": 117
+          },
+          "calls": 2,
+          "elapsed_s": 329.097
+        },
+        {
+          "agent": "Retrieval",
+          "tool": "keyword_and_tfidf",
+          "scope": "\u540c\u7bc7\u5168\u6587",
+          "fragments": [
+            {
+              "id": 77,
+              "page": 6
+            },
+            {
+              "id": 79,
+              "page": 6
+            },
+            {
+              "id": 87,
+              "page": 7
+            },
+            {
+              "id": 96,
+              "page": 8
+            },
+            {
+              "id": 107,
+              "page": 8
+            },
+            {
+              "id": 131,
+              "page": 9
+            },
+            {
+              "id": 135,
+              "page": 10
+            },
+            {
+              "id": 136,
+              "page": 10
+            }
+          ],
+          "calls": 2,
+          "elapsed_s": 329.109
+        },
+        {
+          "agent": "Method Analysis",
+          "tool": "repair_steps",
+          "status": "ok",
+          "usage": {
+            "prompt_tokens": 3361,
+            "completion_tokens": 235
+          },
+          "calls": 3,
+          "elapsed_s": 410.501
+        },
+        {
+          "agent": "Evidence Verification",
+          "tool": "check_support",
+          "status": "ok",
+          "usage": {
+            "prompt_tokens": 846,
+            "completion_tokens": 21
+          },
+          "calls": 4,
+          "elapsed_s": 422.006
+        },
+        {
+          "agent": "Controller",
+          "tool": "stop",
+          "calls": 4,
+          "elapsed_s": 422.006,
+          "reason": "\u65b9\u6cd5\u6574\u7406\u5b8c\u6210"
+        }
+      ]
+    },
+    {
+      "paper": "FeCoGraph",
+      "sha256": "776ce3f7251341f1b82f5321acab1a98c8a38dec530e29ba92ef308046f7a5fe",
+      "method_pages": [
+        5
+      ],
+      "accepted_counts": {
+        "what": 8,
+        "why": 3,
+        "how": 8
+      },
+      "evidence_by_step": [
+        {
+          "what": {
+            "pdf_page": 5,
+            "fragment_id": 117
+          },
+          "why": {
+            "pdf_page": 5,
+            "fragment_id": 117
+          },
+          "how": {
+            "pdf_page": 5,
+            "fragment_id": 117
+          }
+        },
+        {
+          "what": {
+            "pdf_page": 6,
+            "fragment_id": 123
+          },
+          "why": {
+            "pdf_page": 6,
+            "fragment_id": 123
+          },
+          "how": {
+            "pdf_page": 6,
+            "fragment_id": 123
+          }
+        },
+        {
+          "what": {
+            "pdf_page": 6,
+            "fragment_id": 128
+          },
+          "why": {
+            "pdf_page": 6,
+            "fragment_id": 123
+          },
+          "how": {
+            "pdf_page": 6,
+            "fragment_id": 128
+          }
+        },
+        {
+          "what": {
+            "pdf_page": 6,
+            "fragment_id": 134
+          },
+          "how": {
+            "pdf_page": 6,
+            "fragment_id": 134
+          }
+        },
+        {
+          "what": {
+            "pdf_page": 7,
+            "fragment_id": 143
+          },
+          "how": {
+            "pdf_page": 7,
+            "fragment_id": 143
+          }
+        },
+        {
+          "what": {
+            "pdf_page": 7,
+            "fragment_id": 152
+          },
+          "how": {
+            "pdf_page": 7,
+            "fragment_id": 152
+          }
+        },
+        {
+          "what": {
+            "pdf_page": 8,
+            "fragment_id": 162
+          },
+          "how": {
+            "pdf_page": 8,
+            "fragment_id": 162
+          }
+        },
+        {
+          "what": {
+            "pdf_page": 8,
+            "fragment_id": 164
+          },
+          "how": {
+            "pdf_page": 8,
+            "fragment_id": 164
+          }
+        }
+      ],
+      "model_calls": 4,
+      "elapsed_seconds": 303.57,
+      "workflow": [
+        {
+          "agent": "Controller",
+          "tool": "locate_by_heading",
+          "fragments": [
+            {
+              "id": 110,
+              "page": 5
+            }
+          ],
+          "calls": 0,
+          "elapsed_s": 10.752
+        },
+        {
+          "agent": "Retrieval",
+          "tool": "keyword_and_tfidf",
+          "scope": "\u65b9\u6cd5\u7ae0\u7bc0",
+          "fragments": [
+            {
+              "id": 117,
+              "page": 5
+            },
+            {
+              "id": 123,
+              "page": 6
+            },
+            {
+              "id": 128,
+              "page": 6
+            },
+            {
+              "id": 134,
+              "page": 6
+            },
+            {
+              "id": 143,
+              "page": 7
+            },
+            {
+              "id": 152,
+              "page": 7
+            },
+            {
+              "id": 162,
+              "page": 8
+            },
+            {
+              "id": 164,
+              "page": 8
+            }
+          ],
+          "calls": 0,
+          "elapsed_s": 10.753
+        },
+        {
+          "agent": "Method Analysis",
+          "tool": "steps",
+          "status": "ok",
+          "usage": {
+            "prompt_tokens": 1855,
+            "completion_tokens": 1000
+          },
+          "calls": 1,
+          "elapsed_s": 157.937
+        },
+        {
+          "agent": "Evidence Verification",
+          "tool": "check_support",
+          "status": "ok",
+          "usage": {
+            "prompt_tokens": 3809,
+            "completion_tokens": 110
+          },
+          "calls": 2,
+          "elapsed_s": 230.646
+        },
+        {
+          "agent": "Retrieval",
+          "tool": "keyword_and_tfidf",
+          "scope": "\u540c\u7bc7\u5168\u6587",
+          "fragments": [
+            {
+              "id": 117,
+              "page": 5
+            },
+            {
+              "id": 123,
+              "page": 6
+            },
+            {
+              "id": 128,
+              "page": 6
+            },
+            {
+              "id": 134,
+              "page": 6
+            },
+            {
+              "id": 143,
+              "page": 7
+            },
+            {
+              "id": 152,
+              "page": 7
+            },
+            {
+              "id": 162,
+              "page": 8
+            },
+            {
+              "id": 164,
+              "page": 8
+            }
+          ],
+          "calls": 2,
+          "elapsed_s": 230.666
+        },
+        {
+          "agent": "Method Analysis",
+          "tool": "repair_steps",
+          "status": "ok",
+          "usage": {
+            "prompt_tokens": 2592,
+            "completion_tokens": 250
+          },
+          "calls": 3,
+          "elapsed_s": 295.975
+        },
+        {
+          "agent": "Evidence Verification",
+          "tool": "check_support",
+          "status": "ok",
+          "usage": {
+            "prompt_tokens": 585,
+            "completion_tokens": 16
+          },
+          "calls": 4,
+          "elapsed_s": 303.569
+        },
+        {
+          "agent": "Controller",
+          "tool": "stop",
+          "calls": 4,
+          "elapsed_s": 303.57,
+          "reason": "\u65b9\u6cd5\u6574\u7406\u5b8c\u6210"
+        }
+      ]
+    }
+  ]
+}

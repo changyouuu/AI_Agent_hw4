@@ -1,0 +1,81 @@
+{
+  "sources": {
+    "DMGCRL": "f2ef5ad330e3c66c5ebb0a050dc66150a56b5021bc34ef1156619a44e310a281",
+    "FeCoGraph": "776ce3f7251341f1b82f5321acab1a98c8a38dec530e29ba92ef308046f7a5fe"
+  },
+  "cases": [
+    {
+      "paper": "DMGCRL",
+      "page": 6,
+      "kind": "method_heading",
+      "expected": "IV. THE PROPOSED FRAMEWORK: DMGCRL",
+      "observed": [
+        "IV. THE PROPOSED FRAMEWORK: DMGCRL"
+      ],
+      "passed": true
+    },
+    {
+      "paper": "DMGCRL",
+      "page": 5,
+      "kind": "column_count",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "paper": "FeCoGraph",
+      "page": 5,
+      "kind": "method_heading",
+      "expected": "IV. LABEL-AWARE FEDERATED GRAPH CONTRASTIVE LEARNING",
+      "observed": [
+        "IV. LABEL-AWARE FEDERATED GRAPH CONTRASTIVE LEARNING"
+      ],
+      "passed": true
+    },
+    {
+      "paper": "DMGCRL",
+      "page": 5,
+      "number": "(1)",
+      "kind": "partial_with_preview",
+      "expected": [
+        "編號公式",
+        "編號原圖"
+      ],
+      "observed": [
+        "編號公式",
+        "編號原圖"
+      ],
+      "passed": true
+    },
+    {
+      "paper": "DMGCRL",
+      "page": 5,
+      "number": "(2)",
+      "kind": "partial_with_preview",
+      "expected": [
+        "編號公式",
+        "編號原圖"
+      ],
+      "observed": [
+        "編號公式",
+        "編號原圖"
+      ],
+      "passed": true
+    },
+    {
+      "paper": "DMGCRL",
+      "page": 6,
+      "number": "(3)",
+      "kind": "partial_with_preview",
+      "expected": [
+        "編號公式",
+        "編號原圖"
+      ],
+      "observed": [
+        "編號公式",
+        "編號原圖"
+      ],
+      "passed": true
+    }
+  ]
+}

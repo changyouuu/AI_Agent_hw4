@@ -1,0 +1,324 @@
+{
+  "analysis": [
+    {
+      "task": "c304fed9887e4393a0978fc3d5b50800",
+      "agent": "PDF Processing",
+      "tool": "extract_page",
+      "elapsed_s": 0.006,
+      "calls": 0,
+      "page": 1,
+      "columns": 1,
+      "blocks": 2
+    },
+    {
+      "task": "c304fed9887e4393a0978fc3d5b50800",
+      "agent": "PDF Processing",
+      "tool": "extract_page",
+      "elapsed_s": 0.014,
+      "calls": 0,
+      "page": 2,
+      "columns": 2,
+      "blocks": 5
+    },
+    {
+      "task": "c304fed9887e4393a0978fc3d5b50800",
+      "agent": "Controller",
+      "tool": "start_analysis",
+      "elapsed_s": 0.015,
+      "calls": 0,
+      "model": null,
+      "restriction": null,
+      "retry": false
+    },
+    {
+      "task": "c304fed9887e4393a0978fc3d5b50800",
+      "agent": "Controller",
+      "tool": "locate_by_heading",
+      "elapsed_s": 0.015,
+      "calls": 0,
+      "fragments": [
+        {
+          "id": 3,
+          "page": 2
+        }
+      ]
+    },
+    {
+      "task": "c304fed9887e4393a0978fc3d5b50800",
+      "agent": "Retrieval",
+      "tool": "keyword_and_tfidf",
+      "elapsed_s": 0.015,
+      "calls": 0,
+      "scope": "方法章節",
+      "fragments": [
+        {
+          "id": 4,
+          "page": 2
+        }
+      ]
+    },
+    {
+      "task": "c304fed9887e4393a0978fc3d5b50800",
+      "agent": "Method Analysis",
+      "tool": "steps",
+      "elapsed_s": 0.015,
+      "calls": 1,
+      "status": "fixture"
+    },
+    {
+      "task": "c304fed9887e4393a0978fc3d5b50800",
+      "agent": "Evidence Verification",
+      "tool": "check_quote",
+      "elapsed_s": 0.015,
+      "calls": 1,
+      "label": "0.what",
+      "id": 4,
+      "page": 2,
+      "exact": true,
+      "reason": "source_found"
+    },
+    {
+      "task": "c304fed9887e4393a0978fc3d5b50800",
+      "agent": "Evidence Verification",
+      "tool": "check_quote",
+      "elapsed_s": 0.015,
+      "calls": 1,
+      "label": "0.why",
+      "exact": false,
+      "reason": "missing"
+    },
+    {
+      "task": "c304fed9887e4393a0978fc3d5b50800",
+      "agent": "Evidence Verification",
+      "tool": "check_quote",
+      "elapsed_s": 0.015,
+      "calls": 1,
+      "label": "0.how",
+      "id": 4,
+      "page": 2,
+      "exact": true,
+      "reason": "source_found"
+    },
+    {
+      "task": "c304fed9887e4393a0978fc3d5b50800",
+      "agent": "Evidence Verification",
+      "tool": "check_support",
+      "elapsed_s": 0.015,
+      "calls": 2,
+      "status": "fixture"
+    },
+    {
+      "task": "c304fed9887e4393a0978fc3d5b50800",
+      "agent": "Evidence Verification",
+      "tool": "support_result",
+      "elapsed_s": 0.015,
+      "calls": 2,
+      "checked": [
+        "0.what",
+        "0.how"
+      ],
+      "supported": [
+        "0.what",
+        "0.how"
+      ]
+    },
+    {
+      "task": "c304fed9887e4393a0978fc3d5b50800",
+      "agent": "Retrieval",
+      "tool": "keyword_and_tfidf",
+      "elapsed_s": 0.015,
+      "calls": 2,
+      "scope": "同篇全文（補足欄位，Why 可跨章）",
+      "fragments": [
+        {
+          "id": 1,
+          "page": 1
+        },
+        {
+          "id": 2,
+          "page": 1
+        },
+        {
+          "id": 3,
+          "page": 2
+        },
+        {
+          "id": 4,
+          "page": 2
+        },
+        {
+          "id": 5,
+          "page": 2
+        },
+        {
+          "id": 6,
+          "page": 2
+        },
+        {
+          "id": 7,
+          "page": 2
+        }
+      ]
+    },
+    {
+      "task": "c304fed9887e4393a0978fc3d5b50800",
+      "agent": "Method Analysis",
+      "tool": "repair_steps",
+      "elapsed_s": 0.015,
+      "calls": 3,
+      "status": "fixture"
+    },
+    {
+      "task": "c304fed9887e4393a0978fc3d5b50800",
+      "agent": "Evidence Verification",
+      "tool": "check_quote",
+      "elapsed_s": 0.015,
+      "calls": 3,
+      "label": "0.why",
+      "id": 2,
+      "page": 1,
+      "exact": true,
+      "reason": "source_found"
+    },
+    {
+      "task": "c304fed9887e4393a0978fc3d5b50800",
+      "agent": "Evidence Verification",
+      "tool": "check_support",
+      "elapsed_s": 0.015,
+      "calls": 4,
+      "status": "fixture"
+    },
+    {
+      "task": "c304fed9887e4393a0978fc3d5b50800",
+      "agent": "Evidence Verification",
+      "tool": "support_result",
+      "elapsed_s": 0.015,
+      "calls": 4,
+      "checked": [
+        "0.why"
+      ],
+      "supported": [
+        "0.why"
+      ]
+    },
+    {
+      "task": "c304fed9887e4393a0978fc3d5b50800",
+      "agent": "Controller",
+      "tool": "stop",
+      "elapsed_s": 0.015,
+      "calls": 4,
+      "reason": "方法整理完成",
+      "verified_steps": 1,
+      "accepted_counts": {
+        "what": 1,
+        "why": 1,
+        "how": 1
+      }
+    }
+  ],
+  "followup": [
+    {
+      "task": "fd85ecaf20ab4469b632960caccd4189",
+      "agent": "Controller",
+      "tool": "start_followup",
+      "elapsed_s": 0.0,
+      "calls": 0,
+      "analysis_task_id": "c304fed9887e4393a0978fc3d5b50800",
+      "step_fragment_id": 4,
+      "question": "為什麼使用訓練集平均值？"
+    },
+    {
+      "task": "fd85ecaf20ab4469b632960caccd4189",
+      "agent": "Retrieval",
+      "tool": "keyword_and_tfidf",
+      "elapsed_s": 0.0,
+      "calls": 0,
+      "scope": "步驟及方法章節",
+      "fragments": [
+        {
+          "id": 3,
+          "page": 2
+        },
+        {
+          "id": 4,
+          "page": 2
+        },
+        {
+          "id": 5,
+          "page": 2
+        }
+      ]
+    },
+    {
+      "task": "fd85ecaf20ab4469b632960caccd4189",
+      "agent": "Method Analysis",
+      "tool": "answer",
+      "elapsed_s": 0.0,
+      "calls": 1,
+      "status": "fixture"
+    },
+    {
+      "task": "fd85ecaf20ab4469b632960caccd4189",
+      "agent": "Retrieval",
+      "tool": "keyword_and_tfidf",
+      "elapsed_s": 0.0,
+      "calls": 1,
+      "scope": "同篇全文",
+      "fragments": [
+        {
+          "id": 2,
+          "page": 1
+        }
+      ]
+    },
+    {
+      "task": "fd85ecaf20ab4469b632960caccd4189",
+      "agent": "Method Analysis",
+      "tool": "answer",
+      "elapsed_s": 0.0,
+      "calls": 2,
+      "status": "fixture"
+    },
+    {
+      "task": "fd85ecaf20ab4469b632960caccd4189",
+      "agent": "Evidence Verification",
+      "tool": "check_quote",
+      "elapsed_s": 0.0,
+      "calls": 2,
+      "label": "0",
+      "id": 2,
+      "page": 1,
+      "exact": true,
+      "reason": "source_found"
+    },
+    {
+      "task": "fd85ecaf20ab4469b632960caccd4189",
+      "agent": "Evidence Verification",
+      "tool": "check_support",
+      "elapsed_s": 0.0,
+      "calls": 3,
+      "status": "fixture"
+    },
+    {
+      "task": "fd85ecaf20ab4469b632960caccd4189",
+      "agent": "Evidence Verification",
+      "tool": "support_result",
+      "elapsed_s": 0.0,
+      "calls": 3,
+      "checked": [
+        "0"
+      ],
+      "supported": [
+        "0"
+      ]
+    },
+    {
+      "task": "fd85ecaf20ab4469b632960caccd4189",
+      "agent": "Controller",
+      "tool": "stop",
+      "elapsed_s": 0.0,
+      "calls": 3,
+      "reason": "追問完成"
+    }
+  ]
+}

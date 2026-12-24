@@ -1,0 +1,16 @@
+test_01_invalid_pdf (__main__.Tests.test_01_invalid_pdf) ... ok
+test_02_mixed_scan (__main__.Tests.test_02_mixed_scan) ... ok
+test_03_specified_range_empty_retry (__main__.Tests.test_03_specified_range_empty_retry) ... ok
+test_04_why_can_cross_range (__main__.Tests.test_04_why_can_cross_range) ... ok
+test_05_repaired_what_revalidates (__main__.Tests.test_05_repaired_what_revalidates) ... ok
+test_06_repaired_what_budget_exhausted (__main__.Tests.test_06_repaired_what_budget_exhausted) ... ok
+test_07_no_retry_after_budget (__main__.Tests.test_07_no_retry_after_budget) ... ok
+test_08_api_errors_and_invalid_json (__main__.Tests.test_08_api_errors_and_invalid_json) ... ok
+test_09_atomic_history_reanalysis_delete (__main__.Tests.test_09_atomic_history_reanalysis_delete) ... ok
+test_10_legacy_migration (__main__.Tests.test_10_legacy_migration) ... ok
+test_11_failure_snapshot_is_committed (__main__.Tests.test_11_failure_snapshot_is_committed) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.252s
+
+OK

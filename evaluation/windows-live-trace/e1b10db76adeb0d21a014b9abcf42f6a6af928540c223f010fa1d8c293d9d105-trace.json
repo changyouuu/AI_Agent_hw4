@@ -1,0 +1,216 @@
+[
+  {
+    "task": "b59e13315fab4133812f6287fee272d4",
+    "agent": "Controller",
+    "tool": "start_analysis",
+    "elapsed_s": 0.0,
+    "calls": 0,
+    "model": "qwen3:4b",
+    "restriction": null,
+    "retry": false
+  },
+  {
+    "task": "b59e13315fab4133812f6287fee272d4",
+    "agent": "Controller",
+    "tool": "locate_by_heading",
+    "elapsed_s": 0.015,
+    "calls": 0,
+    "fragments": [
+      {
+        "id": 25,
+        "page": 2
+      }
+    ]
+  },
+  {
+    "task": "b59e13315fab4133812f6287fee272d4",
+    "agent": "Retrieval",
+    "tool": "keyword_and_tfidf",
+    "elapsed_s": 0.015,
+    "calls": 0,
+    "scope": "方法章節",
+    "fragments": [
+      {
+        "id": 37,
+        "page": 2
+      },
+      {
+        "id": 45,
+        "page": 3
+      },
+      {
+        "id": 69,
+        "page": 4
+      },
+      {
+        "id": 80,
+        "page": 4
+      },
+      {
+        "id": 87,
+        "page": 5
+      },
+      {
+        "id": 100,
+        "page": 5
+      },
+      {
+        "id": 124,
+        "page": 6
+      },
+      {
+        "id": 126,
+        "page": 6
+      }
+    ]
+  },
+  {
+    "task": "b59e13315fab4133812f6287fee272d4",
+    "agent": "Method Analysis",
+    "tool": "steps",
+    "elapsed_s": 16.468,
+    "calls": 1,
+    "status": "ok",
+    "usage": {
+      "prompt_tokens": 2163,
+      "completion_tokens": 1154
+    }
+  },
+  {
+    "task": "b59e13315fab4133812f6287fee272d4",
+    "agent": "Evidence Verification",
+    "tool": "check_quote",
+    "elapsed_s": 16.468,
+    "calls": 1,
+    "label": "0.what",
+    "id": 45,
+    "page": 3,
+    "exact": true,
+    "reason": "source_found"
+  },
+  {
+    "task": "b59e13315fab4133812f6287fee272d4",
+    "agent": "Evidence Verification",
+    "tool": "check_formula_text",
+    "elapsed_s": 16.468,
+    "calls": 1,
+    "label": "0.what",
+    "page": 3,
+    "status": "unresolved_pdf_glyph"
+  },
+  {
+    "task": "b59e13315fab4133812f6287fee272d4",
+    "agent": "Evidence Verification",
+    "tool": "check_quote",
+    "elapsed_s": 16.468,
+    "calls": 1,
+    "label": "0.why",
+    "id": 45,
+    "page": 3,
+    "exact": true,
+    "reason": "source_found"
+  },
+  {
+    "task": "b59e13315fab4133812f6287fee272d4",
+    "agent": "Evidence Verification",
+    "tool": "check_formula_text",
+    "elapsed_s": 16.468,
+    "calls": 1,
+    "label": "0.why",
+    "page": 3,
+    "status": "unresolved_pdf_glyph"
+  },
+  {
+    "task": "b59e13315fab4133812f6287fee272d4",
+    "agent": "Evidence Verification",
+    "tool": "check_quote",
+    "elapsed_s": 16.468,
+    "calls": 1,
+    "label": "0.how",
+    "id": 45,
+    "page": 3,
+    "exact": true,
+    "reason": "source_found"
+  },
+  {
+    "task": "b59e13315fab4133812f6287fee272d4",
+    "agent": "Evidence Verification",
+    "tool": "check_formula_text",
+    "elapsed_s": 16.468,
+    "calls": 1,
+    "label": "0.how",
+    "page": 3,
+    "status": "unresolved_pdf_glyph"
+  },
+  {
+    "task": "b59e13315fab4133812f6287fee272d4",
+    "agent": "Retrieval",
+    "tool": "keyword_and_tfidf",
+    "elapsed_s": 16.468,
+    "calls": 1,
+    "scope": "同篇全文（補足欄位，Why 可跨章）",
+    "fragments": [
+      {
+        "id": 37,
+        "page": 2
+      },
+      {
+        "id": 44,
+        "page": 3
+      },
+      {
+        "id": 45,
+        "page": 3
+      },
+      {
+        "id": 46,
+        "page": 3
+      },
+      {
+        "id": 69,
+        "page": 4
+      },
+      {
+        "id": 388,
+        "page": 14
+      },
+      {
+        "id": 492,
+        "page": 18
+      },
+      {
+        "id": 551,
+        "page": 19
+      }
+    ]
+  },
+  {
+    "task": "b59e13315fab4133812f6287fee272d4",
+    "agent": "Method Analysis",
+    "tool": "repair_steps",
+    "elapsed_s": 18.281,
+    "calls": 2,
+    "status": "ok",
+    "usage": {
+      "prompt_tokens": 2673,
+      "completion_tokens": 44
+    }
+  },
+  {
+    "task": "b59e13315fab4133812f6287fee272d4",
+    "agent": "Controller",
+    "tool": "wait_for_range",
+    "elapsed_s": 18.281,
+    "calls": 2,
+    "reason": [
+      "沒有通過繁中與方法原文檢查的步驟。可指定章節或頁碼重試一次。",
+      "候選步驟 1 缺少可驗證的 What，已略過"
+    ],
+    "verified_steps": 0,
+    "accepted_counts": {
+      "what": 0,
+      "why": 0,
+      "how": 0
+    }
+  }
+]

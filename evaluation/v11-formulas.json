@@ -1,0 +1,1198 @@
+{
+  "version": "1.1",
+  "baseline": "HW4 v1.0 formulas.py",
+  "python": "3.12.16",
+  "pdfplumber": "0.11.9",
+  "sources_sha256": {
+    "SGC": "4931c982755617dbfebec28c5172131eb205603d5f022ac063ee047ef54e62f6",
+    "MixHop": "10bfc2ad45e1dc770812a8318fcc677504cf2cfc21b8dcdfc710e7e8fde3638e",
+    "GAT": "a7d811a44e1c65bf27da3a01859f23a8edbe33b8f96114b4b5066aedb078f284",
+    "GCN": "a654f884db04a317b0f2414a83f2ba32a9f8442d29bcf1cb5f73f7af78a98070",
+    "GIN": "a6ebf80c2790b8bac1fa378902993eae26020cc6d0d95e3964eea42b0c66a974",
+    "APPNP": "317cf7bff134966af889c6eca6aff606a03d5857363f0b8221892a26151f1ecd",
+    "GRAPHSAGE": "e1f354eb12011cde24af1eb500d72463fc971b09d26b55688c7f918a86e31ce8"
+  },
+  "scoring": "Exact target structure, ignore whitespace/trailing punctuation, NFC, transpose glyph, Unicode mathematical minus and epsilon variant. Formula number and page/region must match. New tests are independent; targeted tests are not full-paper accuracy.",
+  "summary_audit": [
+    {
+      "paper": "DMGCRL",
+      "recorded": {
+        "what": 7,
+        "why": 4,
+        "how": 7
+      },
+      "recounted": {
+        "what": 7,
+        "why": 4,
+        "how": 7
+      },
+      "why_steps": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "match": true
+    },
+    {
+      "paper": "FeCoGraph",
+      "recorded": {
+        "what": 8,
+        "why": 3,
+        "how": 8
+      },
+      "recounted": {
+        "what": 8,
+        "why": 3,
+        "how": 8
+      },
+      "why_steps": [
+        1,
+        2,
+        3
+      ],
+      "match": true
+    }
+  ],
+  "synthetic": {
+    "total": 12,
+    "before": 12,
+    "after": 12,
+    "cases": [
+      {
+        "id": "F01",
+        "label": "短分式",
+        "expected": "(a+b)/(c)",
+        "before": [
+          "(a+b)/(c)"
+        ],
+        "before_pass": true,
+        "after": [
+          "(a+b)/(c)"
+        ],
+        "after_pass": true
+      },
+      {
+        "id": "F02",
+        "label": "數字分式",
+        "expected": "(12)/(7)",
+        "before": [
+          "(12)/(7)"
+        ],
+        "before_pass": true,
+        "after": [
+          "(12)/(7)"
+        ],
+        "after_pass": true
+      },
+      {
+        "id": "F03",
+        "label": "分子較遠",
+        "expected": "(x+1)/(y)",
+        "before": [
+          "(x+1)/(y)"
+        ],
+        "before_pass": true,
+        "after": [
+          "(x+1)/(y)"
+        ],
+        "after_pass": true
+      },
+      {
+        "id": "F04",
+        "label": "分母較遠",
+        "expected": "(p)/(q+2)",
+        "before": [
+          "(p)/(q+2)"
+        ],
+        "before_pass": true,
+        "after": [
+          "(p)/(q+2)"
+        ],
+        "after_pass": true
+      },
+      {
+        "id": "F05",
+        "label": "分子下標",
+        "expected": "(x_{i})/(n)",
+        "before": [
+          "(x_{i})/(n)"
+        ],
+        "before_pass": true,
+        "after": [
+          "(x_{i})/(n)"
+        ],
+        "after_pass": true
+      },
+      {
+        "id": "F06",
+        "label": "分母上標",
+        "expected": "(a)/(b^{2})",
+        "before": [
+          "(a)/(b^{2})"
+        ],
+        "before_pass": true,
+        "after": [
+          "(a)/(b^{2})"
+        ],
+        "after_pass": true
+      },
+      {
+        "id": "F07",
+        "label": "細矩形分隔線",
+        "expected": "(m+n)/(k)",
+        "before": [
+          "(m+n)/(k)"
+        ],
+        "before_pass": true,
+        "after": [
+          "(m+n)/(k)"
+        ],
+        "after_pass": true
+      },
+      {
+        "id": "F08",
+        "label": "較大字型",
+        "expected": "(r+4)/(z)",
+        "before": [
+          "(r+4)/(z)"
+        ],
+        "before_pass": true,
+        "after": [
+          "(r+4)/(z)"
+        ],
+        "after_pass": true
+      },
+      {
+        "id": "N01",
+        "label": "純正文",
+        "expected": null,
+        "before": [],
+        "before_pass": true,
+        "after": [],
+        "after_pass": true
+      },
+      {
+        "id": "N02",
+        "label": "只有底線",
+        "expected": null,
+        "before": [],
+        "before_pass": true,
+        "after": [],
+        "after_pass": true
+      },
+      {
+        "id": "N03",
+        "label": "長表格分隔線",
+        "expected": null,
+        "before": [],
+        "before_pass": true,
+        "after": [],
+        "after_pass": true
+      },
+      {
+        "id": "N04",
+        "label": "偏離水平對齊",
+        "expected": null,
+        "before": [],
+        "before_pass": true,
+        "after": [],
+        "after_pass": true
+      }
+    ]
+  },
+  "previous_4": {
+    "total": 4,
+    "before": 3,
+    "after": 4,
+    "cases": [
+      {
+        "id": "H01",
+        "paper": "SGC",
+        "page": 3,
+        "number": "(2)",
+        "reference": "h̄_{i}^{(k)}←(1)/(d_{i}+1)h_{i}^{(k-1)}+∑_{j=1}^{n}(a_{ij})/(√((d_{i}+1)(d_{j}+1)))h_{j}^{(k-1)}",
+        "before": [],
+        "before_pass": false,
+        "before_page_ms": 597.95,
+        "after": [
+          {
+            "text": "h̄_{i}^{(k)} ← (1)/(d_{i} +1)h_{i}^{(k−1)} +∑_{j=1}^{n}(a_{ij})/(√((d_{i} +1)(d_{j} +1)))h_{j}^{(k−1)}",
+            "needs_review": true,
+            "box": [
+              58.704,
+              175.57565,
+              289.4403916,
+              222.449296
+            ],
+            "kind": "編號公式",
+            "reconstruction": "multifraction_radical",
+            "anchor_top": 207.9938906
+          }
+        ],
+        "after_pass": true,
+        "after_page_ms": 709.27,
+        "crop_valid": true
+      },
+      {
+        "id": "H02",
+        "paper": "SGC",
+        "page": 3,
+        "number": "(3)",
+        "reference": "S=D̃^{-1/2}ÃD̃^{-1/2}",
+        "before": [
+          {
+            "text": "S = D̃^{-1/2}ÃD̃^{-1/2}",
+            "needs_review": false,
+            "box": [
+              135.609,
+              264.38507219999997,
+              289.44039159999994,
+              277.99049059999993
+            ],
+            "kind": "編號公式",
+            "reconstruction": null,
+            "anchor_top": null
+          }
+        ],
+        "before_pass": true,
+        "before_page_ms": 597.95,
+        "after": [
+          {
+            "text": "S = D̃^{-1/2}ÃD̃^{-1/2}",
+            "needs_review": false,
+            "box": [
+              135.609,
+              264.38507219999997,
+              289.44039159999994,
+              277.99049059999993
+            ],
+            "kind": "編號公式",
+            "reconstruction": null,
+            "anchor_top": null
+          }
+        ],
+        "after_pass": true,
+        "after_page_ms": 709.27,
+        "crop_valid": true
+      },
+      {
+        "id": "H03",
+        "paper": "MixHop",
+        "page": 2,
+        "number": "(1)",
+        "reference": "H^{(i+1)}=σ(ÂH^{(i)}W^{(i)})",
+        "before": [
+          {
+            "text": "H^{(i+1)} = σ(ÂH^{(i)}W^{(i)})",
+            "needs_review": true,
+            "box": [
+              371.933,
+              236.47611719999986,
+              541.4403916,
+              262.3623722
+            ],
+            "kind": "編號公式",
+            "reconstruction": null,
+            "anchor_top": null
+          }
+        ],
+        "before_pass": true,
+        "before_page_ms": 487.61,
+        "after": [
+          {
+            "text": "H^{(i+1)} = σ(ÂH^{(i)}W^{(i)})",
+            "needs_review": true,
+            "box": [
+              371.933,
+              236.47611719999986,
+              541.4403916,
+              262.3623722
+            ],
+            "kind": "編號公式",
+            "reconstruction": null,
+            "anchor_top": null
+          }
+        ],
+        "after_pass": true,
+        "after_page_ms": 432.22,
+        "crop_valid": true
+      },
+      {
+        "id": "H04",
+        "paper": "MixHop",
+        "page": 2,
+        "number": "(2)",
+        "reference": "H^{(i)}={X,if i=0;σ(ÂH^{(i-1)}W^{(i-1)}),if i∈[1..l]}",
+        "before": [
+          {
+            "text": "查看公式原圖",
+            "needs_review": true,
+            "box": [
+              0,
+              321.4958616000001,
+              541.4403915999999,
+              373.3013815999999
+            ],
+            "kind": "編號原圖",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "H^{(i)} ={X,if i = 0;σ(ÂH^{(i-1)}W^{(i-1)}),if i ∈ [1.. l]}",
+            "needs_review": true,
+            "box": [
+              332.971,
+              329.20696,
+              541.4403915999999,
+              361.23956000000004
+            ],
+            "kind": "編號公式",
+            "reconstruction": "two_branch",
+            "anchor_top": null
+          }
+        ],
+        "before_pass": true,
+        "before_page_ms": 487.61,
+        "after": [
+          {
+            "text": "查看公式原圖",
+            "needs_review": true,
+            "box": [
+              0,
+              321.4958616000001,
+              541.4403915999999,
+              373.3013815999999
+            ],
+            "kind": "編號原圖",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "H^{(i)} ={X,if i = 0;σ(ÂH^{(i-1)}W^{(i-1)}),if i ∈ [1.. l]}",
+            "needs_review": true,
+            "box": [
+              332.971,
+              329.20696,
+              541.4403915999999,
+              361.23956000000004
+            ],
+            "kind": "編號公式",
+            "reconstruction": "two_branch",
+            "anchor_top": null
+          }
+        ],
+        "after_pass": true,
+        "after_page_ms": 432.22,
+        "crop_valid": true
+      }
+    ]
+  },
+  "previous_2": {
+    "total": 2,
+    "before": 2,
+    "after": 2,
+    "cases": [
+      {
+        "id": "U01",
+        "paper": "SGC",
+        "page": 4,
+        "number": "(9)",
+        "reference": "g∗x=U((U^{T}g)⊙(U^{T}x))=UĜU^{T}x",
+        "before": [
+          {
+            "text": "g x = U (U(cid:62)g) (U(cid:62)x) = UĜU(cid:62)x",
+            "needs_review": true,
+            "box": [
+              82.25100000000003,
+              414.89005000000003,
+              289.44039159999994,
+              434.472096
+            ],
+            "kind": "編號公式",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "g∗x = U((U^{⊤}g)⊙(U^{⊤}x)) = UĜU^{⊤}x",
+            "needs_review": true,
+            "box": [
+              82.25100000000003,
+              414.89005000000003,
+              289.44039159999994,
+              446.328296
+            ],
+            "kind": "編號公式",
+            "reconstruction": "displaced_glyphs",
+            "anchor_top": null
+          },
+          {
+            "text": "g x = U (U(cid:62)g) (U(cid:62)x) = UGU(cid:62)x, (9)",
+            "needs_review": true,
+            "box": [
+              82.25100000000003,
+              417.43605,
+              289.44039159999994,
+              427.7074906
+            ],
+            "kind": "算式候選",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "(cid:62)",
+            "needs_review": true,
+            "box": [
+              144.60700000000003,
+              420.4532838,
+              150.83390602000003,
+              427.4270838
+            ],
+            "kind": "算式候選",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "(cid:62)",
+            "needs_review": true,
+            "box": [
+              185.959,
+              420.4532838,
+              192.18590602,
+              427.4270838
+            ],
+            "kind": "算式候選",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "(cid:62)",
+            "needs_review": true,
+            "box": [
+              247.09099999999998,
+              420.4532838,
+              253.31790601999998,
+              427.4270838
+            ],
+            "kind": "算式候選",
+            "reconstruction": null,
+            "anchor_top": null
+          }
+        ],
+        "before_pass": true,
+        "before_page_ms": 749.88,
+        "after": [
+          {
+            "text": "g x = U (U(cid:62)g) (U(cid:62)x) = UĜU(cid:62)x",
+            "needs_review": true,
+            "box": [
+              82.25100000000003,
+              414.89005000000003,
+              289.44039159999994,
+              434.472096
+            ],
+            "kind": "編號公式",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "g∗x = U((U^{⊤}g)⊙(U^{⊤}x)) = UĜU^{⊤}x",
+            "needs_review": true,
+            "box": [
+              82.25100000000003,
+              414.89005000000003,
+              289.44039159999994,
+              446.328296
+            ],
+            "kind": "編號公式",
+            "reconstruction": "displaced_glyphs",
+            "anchor_top": null
+          },
+          {
+            "text": "g x = U (U(cid:62)g) (U(cid:62)x) = UGU(cid:62)x, (9)",
+            "needs_review": true,
+            "box": [
+              82.25100000000003,
+              417.43605,
+              289.44039159999994,
+              427.7074906
+            ],
+            "kind": "算式候選",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "(cid:62)",
+            "needs_review": true,
+            "box": [
+              144.60700000000003,
+              420.4532838,
+              150.83390602000003,
+              427.4270838
+            ],
+            "kind": "算式候選",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "(cid:62)",
+            "needs_review": true,
+            "box": [
+              185.959,
+              420.4532838,
+              192.18590602,
+              427.4270838
+            ],
+            "kind": "算式候選",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "(cid:62)",
+            "needs_review": true,
+            "box": [
+              247.09099999999998,
+              420.4532838,
+              253.31790601999998,
+              427.4270838
+            ],
+            "kind": "算式候選",
+            "reconstruction": null,
+            "anchor_top": null
+          }
+        ],
+        "after_pass": true,
+        "after_page_ms": 599.35,
+        "crop_valid": true
+      },
+      {
+        "id": "U02",
+        "paper": "MixHop",
+        "page": 3,
+        "number": "(3)",
+        "reference": "f(σ(ÂX)−σ(Â^{2}X))",
+        "before": [
+          {
+            "text": "查看公式原圖",
+            "needs_review": true,
+            "box": [
+              0,
+              286.2508616,
+              289.4403916,
+              338.0563815999998
+            ],
+            "kind": "編號原圖",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "f (σ(ÂX)−σ(Â^{2}X))",
+            "needs_review": true,
+            "box": [
+              116.03,
+              299.93895999999984,
+              289.4403916,
+              318.44255999999996
+            ],
+            "kind": "編號公式",
+            "reconstruction": "displaced_glyphs",
+            "anchor_top": null
+          }
+        ],
+        "before_pass": true,
+        "before_page_ms": 500.05,
+        "after": [
+          {
+            "text": "查看公式原圖",
+            "needs_review": true,
+            "box": [
+              0,
+              286.2508616,
+              289.4403916,
+              338.0563815999998
+            ],
+            "kind": "編號原圖",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "f (σ(ÂX)−σ(Â^{2}X))",
+            "needs_review": true,
+            "box": [
+              116.03,
+              299.93895999999984,
+              289.4403916,
+              318.44255999999996
+            ],
+            "kind": "編號公式",
+            "reconstruction": "displaced_glyphs",
+            "anchor_top": null
+          }
+        ],
+        "after_pass": true,
+        "after_page_ms": 377.98,
+        "crop_valid": true
+      }
+    ]
+  },
+  "gat_gcn": {
+    "total": 3,
+    "before": 3,
+    "after": 3,
+    "cases": [
+      {
+        "id": "R01",
+        "paper": "GAT",
+        "page": 3,
+        "number": "(2)",
+        "reference": "α_{ij}=softmax_{j}(e_{ij})=(exp(e_{ij}))/(∑_{k∈N_{i}}exp(e_{ik}))",
+        "before": [
+          {
+            "text": "α_{ij} = softmax_{j}(e_{ij}) = (exp(e_{ij}))/(∑_{k∈N_{i}}exp(e_{ik}))",
+            "needs_review": false,
+            "box": [
+              319.853,
+              563.4211443999993,
+              387.30945514000007,
+              589.9763722
+            ],
+            "kind": "分式候選",
+            "reconstruction": null,
+            "anchor_top": null
+          }
+        ],
+        "before_pass": true,
+        "before_page_ms": 348.32,
+        "after": [
+          {
+            "text": "α_{ij} = softmax_{j}(e_{ij}) = (exp(e_{ij}))/(∑_{k∈N_{i}}exp(e_{ik}))",
+            "needs_review": false,
+            "box": [
+              319.853,
+              563.4211443999993,
+              387.30945514000007,
+              589.9763722
+            ],
+            "kind": "分式候選",
+            "reconstruction": null,
+            "anchor_top": null
+          }
+        ],
+        "after_pass": true,
+        "after_page_ms": 312.05,
+        "crop_valid": true
+      },
+      {
+        "id": "R02",
+        "paper": "GCN",
+        "page": 2,
+        "number": "(4)",
+        "reference": "∑_{k=0}^{K}",
+        "before": [
+          {
+            "text": "gθ^{(cid:48)}(Λ) ≈ θ_{k}^{(cid:48)}Tk(Λ̃)",
+            "needs_review": true,
+            "box": [
+              258.2729999999999,
+              418.4321172,
+              504.00039159999994,
+              450.23245
+            ],
+            "kind": "編號公式",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "∑_{k=0}^{K}",
+            "needs_review": false,
+            "box": [
+              298.17799999999994,
+              418.4321172,
+              312.66960169999993,
+              450.23245
+            ],
+            "kind": "上下限候選",
+            "reconstruction": null,
+            "anchor_top": null
+          }
+        ],
+        "before_pass": true,
+        "before_page_ms": 267.06,
+        "after": [
+          {
+            "text": "gθ^{(cid:48)}(Λ) ≈ θ_{k}^{(cid:48)}Tk(Λ̃)",
+            "needs_review": true,
+            "box": [
+              258.2729999999999,
+              418.4321172,
+              504.00039159999994,
+              450.23245
+            ],
+            "kind": "編號公式",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "∑_{k=0}^{K}",
+            "needs_review": false,
+            "box": [
+              298.17799999999994,
+              418.4321172,
+              312.66960169999993,
+              450.23245
+            ],
+            "kind": "上下限候選",
+            "reconstruction": null,
+            "anchor_top": null
+          }
+        ],
+        "after_pass": true,
+        "after_page_ms": 384.8,
+        "crop_valid": true
+      },
+      {
+        "id": "R03",
+        "paper": "GCN",
+        "page": 2,
+        "number": "(5)",
+        "reference": "∑_{k=0}^{K}",
+        "before": [
+          {
+            "text": "gθ^{(cid:48)} (cid:63)x ≈ θ_{k}^{(cid:48)}Tk(L̃)x",
+            "needs_review": true,
+            "box": [
+              255.27799999999996,
+              526.3671172,
+              504.0003916,
+              558.16745
+            ],
+            "kind": "編號公式",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "∑_{k=0}^{K}",
+            "needs_review": false,
+            "box": [
+              295.618,
+              526.3671172,
+              310.1096017,
+              558.16745
+            ],
+            "kind": "上下限候選",
+            "reconstruction": null,
+            "anchor_top": null
+          }
+        ],
+        "before_pass": true,
+        "before_page_ms": 267.06,
+        "after": [
+          {
+            "text": "gθ^{(cid:48)} (cid:63)x ≈ θ_{k}^{(cid:48)}Tk(L̃)x",
+            "needs_review": true,
+            "box": [
+              255.27799999999996,
+              526.3671172,
+              504.0003916,
+              558.16745
+            ],
+            "kind": "編號公式",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "∑_{k=0}^{K}",
+            "needs_review": false,
+            "box": [
+              295.618,
+              526.3671172,
+              310.1096017,
+              558.16745
+            ],
+            "kind": "上下限候選",
+            "reconstruction": null,
+            "anchor_top": null
+          }
+        ],
+        "after_pass": true,
+        "after_page_ms": 384.8,
+        "crop_valid": true
+      }
+    ]
+  },
+  "directed_new_retest": {
+    "total": 3,
+    "before": 0,
+    "after": 3,
+    "cases": [
+      {
+        "id": "N01",
+        "paper": "GIN",
+        "page": 5,
+        "number": "(4.1)",
+        "reference": "h_{v}^{(k)}=MLP^{(k)}((1+ε^{(k)})·h_{v}^{(k−1)}+∑_{u∈N(v)}h_{u}^{(k−1)})",
+        "before": [
+          {
+            "text": "h^{(k)}_{v} = MLP^{(k)} 1+(cid:15)^{(k)} ·h_{v}^{(k}−^{1)} +",
+            "needs_review": true,
+            "box": [
+              182.714,
+              548.86996,
+              504.0003415999999,
+              570.7189172
+            ],
+            "kind": "編號公式",
+            "reconstruction": null,
+            "anchor_top": null
+          }
+        ],
+        "before_pass": false,
+        "before_page_ms": 297.2,
+        "after": [
+          {
+            "text": "h^{(k)}_{v} = MLP^{(k)} 1+(cid:15)^{(k)} ·h_{v}^{(k}−^{1)} +",
+            "needs_review": true,
+            "box": [
+              182.714,
+              548.86996,
+              504.0003415999999,
+              570.7189172
+            ],
+            "kind": "編號公式",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "h_{v}^{(k)}=MLP^{(k)}((1+ε^{(k)})·h_{v}^{(k−1)}+∑_{u∈N(v)}h_{u}^{(k−1)})",
+            "needs_review": true,
+            "box": [
+              182.714,
+              548.86996,
+              504.0003415999999,
+              579.5120838
+            ],
+            "kind": "編號公式",
+            "reconstruction": "tex_delimiter_accent_scripts",
+            "anchor_top": 559.0923216
+          }
+        ],
+        "after_pass": true,
+        "after_page_ms": 451.21,
+        "crop_valid": true
+      },
+      {
+        "id": "N02",
+        "paper": "APPNP",
+        "page": 3,
+        "number": "(2)",
+        "reference": "π_{ppr}(i_{x})=α(I_{n}−(1−α)Ã̂)^{-1}i_{x}",
+        "before": [
+          {
+            "text": "π_{ppr}(i_{x}) = α I_{n} −(1−α)Ã^{−1}i_{x}",
+            "needs_review": false,
+            "box": [
+              229.257,
+              503.78311719999994,
+              504.0003916,
+              521.3993407999999
+            ],
+            "kind": "編號公式",
+            "reconstruction": null,
+            "anchor_top": null
+          }
+        ],
+        "before_pass": false,
+        "before_page_ms": 320.71,
+        "after": [
+          {
+            "text": "π_{ppr}(i_{x}) = α I_{n} −(1−α)Ã^{−1}i_{x}",
+            "needs_review": true,
+            "box": [
+              229.257,
+              503.3539599999999,
+              504.0003916,
+              521.3993407999999
+            ],
+            "kind": "編號公式",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "π_{ppr}(i_{x})=α(I_{n}−(1−α)Ã̂)^{−1}i_{x}",
+            "needs_review": true,
+            "box": [
+              229.257,
+              503.3539599999999,
+              504.0003916,
+              521.3993407999999
+            ],
+            "kind": "編號公式",
+            "reconstruction": "tex_delimiter_accent_scripts",
+            "anchor_top": 510.5873215999999
+          },
+          {
+            "text": "πppr(ix) = α In −(1−α)A ix.",
+            "needs_review": false,
+            "box": [
+              229.257,
+              510.3681443999999,
+              382.74361028,
+              521.3993407999999
+            ],
+            "kind": "算式候選",
+            "reconstruction": null,
+            "anchor_top": null
+          }
+        ],
+        "after_pass": true,
+        "after_page_ms": 301.87,
+        "crop_valid": true
+      },
+      {
+        "id": "N03",
+        "paper": "APPNP",
+        "page": 3,
+        "number": "(3)",
+        "reference": "Z_{PPNP}=softmax(α(I_{n}−(1−α)Ã̂)^{-1}H),H_{i,:}=f_{θ}(X_{i,:})",
+        "before": [
+          {
+            "text": "Z_{PPNP} = softmax α I_{n} −(1−α)Ã^{−1}H , H_{i,:} = f_{θ}(X_{i,:})",
+            "needs_review": true,
+            "box": [
+              158.55299999999994,
+              707.3459600000001,
+              504.00039159999994,
+              728.3793408
+            ],
+            "kind": "編號公式",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "ZPPNP = softmax α In −(1−α)A H ,",
+            "needs_review": false,
+            "box": [
+              158.55299999999994,
+              717.3481444,
+              355.1556102799999,
+              728.3793408
+            ],
+            "kind": "算式候選",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "Hi,: = fθ(Xi,:),",
+            "needs_review": false,
+            "box": [
+              385.1629999999999,
+              717.3481444,
+              453.44761027999994,
+              728.2259172
+            ],
+            "kind": "算式候選",
+            "reconstruction": null,
+            "anchor_top": null
+          }
+        ],
+        "before_pass": false,
+        "before_page_ms": 320.71,
+        "after": [
+          {
+            "text": "Z_{PPNP} = softmax α I_{n} −(1−α)Ã^{−1}H , H_{i,:} = f_{θ}(X_{i,:})",
+            "needs_review": true,
+            "box": [
+              158.55299999999994,
+              707.3459600000001,
+              504.00039159999994,
+              728.3793408
+            ],
+            "kind": "編號公式",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "Z_{PPNP}=softmax(α(I_{n}−(1−α)Ã̂)^{−1}H),H_{i,:}=f_{θ}(X_{i,:})",
+            "needs_review": true,
+            "box": [
+              158.55299999999994,
+              707.3459600000001,
+              504.00039159999994,
+              728.3793408
+            ],
+            "kind": "編號公式",
+            "reconstruction": "tex_delimiter_accent_scripts",
+            "anchor_top": 717.5673216
+          },
+          {
+            "text": "ZPPNP = softmax α In −(1−α)A H ,",
+            "needs_review": false,
+            "box": [
+              158.55299999999994,
+              717.3481444,
+              355.1556102799999,
+              728.3793408
+            ],
+            "kind": "算式候選",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "Hi,: = fθ(Xi,:),",
+            "needs_review": false,
+            "box": [
+              385.1629999999999,
+              717.3481444,
+              453.44761027999994,
+              728.2259172
+            ],
+            "kind": "算式候選",
+            "reconstruction": null,
+            "anchor_top": null
+          }
+        ],
+        "after_pass": true,
+        "after_page_ms": 301.87,
+        "crop_valid": true
+      }
+    ]
+  },
+  "final_holdout": {
+    "total": 2,
+    "before": 0,
+    "after": 0,
+    "cases": [
+      {
+        "id": "F01",
+        "paper": "GRAPHSAGE",
+        "page": 5,
+        "number": "(2)",
+        "reference": "h_{v}^{k}←σ(W·MEAN({h_{v}^{k−1}}∪{h_{u}^{k−1},∀u∈N(v)})",
+        "before": [],
+        "before_pass": false,
+        "before_page_ms": 312.44,
+        "after": [],
+        "after_pass": false,
+        "after_page_ms": 274.77,
+        "crop_valid": false
+      },
+      {
+        "id": "F02",
+        "paper": "GRAPHSAGE",
+        "page": 6,
+        "number": "(3)",
+        "reference": "AGGREGATE_{k}^{pool}=max({σ(W_{pool}h_{u_{i}}^{k}+b),∀u_{i}∈N(v)})",
+        "before": [
+          {
+            "text": "= max({σ W_{pool}h^{k}_{u_{i}} +b ,∀u_{i} ∈ N(v)})",
+            "needs_review": true,
+            "box": [
+              241.2038,
+              124.43295999999998,
+              504.00039160000006,
+              140.91337220000003
+            ],
+            "kind": "編號公式",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "= max({σ(W_{pool}h^{k}_{u_{i}} +b),∀u_{i} ∈ N(v)})",
+            "needs_review": true,
+            "box": [
+              249.89499999999998,
+              124.43295999999998,
+              504.00039160000006,
+              140.91337220000003
+            ],
+            "kind": "編號公式",
+            "reconstruction": "displaced_glyphs",
+            "anchor_top": null
+          },
+          {
+            "text": "AGGREGATE = max({σ W",
+            "needs_review": false,
+            "box": [
+              182.564,
+              128.45814440000004,
+              311.92953514,
+              138.4207444000001
+            ],
+            "kind": "算式候選",
+            "reconstruction": null,
+            "anchor_top": null
+          }
+        ],
+        "before_pass": false,
+        "before_page_ms": 235.41,
+        "after": [
+          {
+            "text": "= max({σ W_{pool}h^{k}_{u_{i}} +b ,∀u_{i} ∈ N(v)})",
+            "needs_review": true,
+            "box": [
+              241.2038,
+              124.43295999999998,
+              504.00039160000006,
+              140.91337220000003
+            ],
+            "kind": "編號公式",
+            "reconstruction": null,
+            "anchor_top": null
+          },
+          {
+            "text": "= max({σ(W_{pool}h^{k}_{u_{i}} +b),∀u_{i} ∈ N(v)})",
+            "needs_review": true,
+            "box": [
+              249.89499999999998,
+              124.43295999999998,
+              504.00039160000006,
+              140.91337220000003
+            ],
+            "kind": "編號公式",
+            "reconstruction": "displaced_glyphs",
+            "anchor_top": null
+          },
+          {
+            "text": "=max({σ(W_{pool}h_{ui}^{k}+b),∀u_{i}∈N(v)})",
+            "needs_review": true,
+            "box": [
+              249.89499999999998,
+              124.43295999999998,
+              504.00039160000006,
+              140.91337220000003
+            ],
+            "kind": "編號公式",
+            "reconstruction": "tex_delimiter_accent_scripts",
+            "anchor_top": 128.67732160000003
+          },
+          {
+            "text": "AGGREGATE = max({σ W",
+            "needs_review": false,
+            "box": [
+              182.564,
+              128.45814440000004,
+              311.92953514,
+              138.4207444000001
+            ],
+            "kind": "算式候選",
+            "reconstruction": null,
+            "anchor_top": null
+          }
+        ],
+        "after_pass": false,
+        "after_page_ms": 238.49,
+        "crop_valid": false
+      }
+    ]
+  },
+  "dmgcrl": {
+    "status": "not_retested",
+    "reason": "Exact PDF bytes unavailable",
+    "previous_v10": "3/3 + 1/1"
+  },
+  "gtae": {
+    "status": "not_retested",
+    "reason": "Original PDF unavailable",
+    "previous_hw3": "4/4; Eq(4) partial"
+  }
+}

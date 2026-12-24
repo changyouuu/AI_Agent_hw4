@@ -1,0 +1,7 @@
+synthetic 12/12 -> 12/12
+previous_4 4/4 -> 4/4
+previous_2 2/2 -> 2/2
+gat_gcn 3/3 -> 3/3
+gin_appnp 3/3 -> 3/3
+graphsage_directed 0/2 -> 2/2
+new_frozen_equations 0/2 -> 0/2

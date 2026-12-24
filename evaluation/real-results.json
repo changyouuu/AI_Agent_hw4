@@ -1,0 +1,74 @@
+{
+  "scoring": "Exact target structure and equation label; whitespace ignored",
+  "targeted_examples": [
+    {
+      "id": "R01",
+      "paper": "GAT",
+      "page": 3,
+      "number": "(2)",
+      "interval": [
+        560,
+        575
+      ],
+      "expected": "α_{ij}=softmax_{j}(e_{ij})=(exp(e_{ij}))/(∑_{k∈N_{i}}exp(e_{ik}))",
+      "scope": "單行等式，包含分式及巢狀下標",
+      "url": "https://arxiv.org/pdf/1710.10903",
+      "before": [
+        "(exp(eij))/(k∈Nexp(eik))",
+        "αij = softmaxj(eij) =",
+        "j(eij) ="
+      ],
+      "before_pass": false,
+      "after": [
+        "α_{ij} = softmax_{j}(e_{ij}) = (exp(e_{ij}))/(∑_{k∈N_{i}}exp(e_{ik}))"
+      ],
+      "after_pass": true
+    },
+    {
+      "id": "R02",
+      "paper": "GCN",
+      "page": 2,
+      "number": "(4)",
+      "interval": [
+        415,
+        425
+      ],
+      "expected": "∑_{k=0}^{K}",
+      "scope": "式內求和與上下限",
+      "url": "https://arxiv.org/pdf/1609.02907",
+      "before": [
+        "(cid:88)^{K}"
+      ],
+      "before_pass": false,
+      "after": [
+        "gθ^{(cid:48)}(Λ) ≈ θ_{k}^{(cid:48)}Tk(Λ̃)",
+        "∑_{k=0}^{K}"
+      ],
+      "after_pass": true
+    },
+    {
+      "id": "R03",
+      "paper": "GCN",
+      "page": 2,
+      "number": "(5)",
+      "interval": [
+        520,
+        530
+      ],
+      "expected": "∑_{k=0}^{K}",
+      "scope": "式內求和與上下限",
+      "url": "https://arxiv.org/pdf/1609.02907",
+      "before": [
+        "(cid:88)^{K}"
+      ],
+      "before_pass": false,
+      "after": [
+        "gθ^{(cid:48)} (cid:63)x ≈ θ_{k}^{(cid:48)}Tk(L̃)x",
+        "∑_{k=0}^{K}"
+      ],
+      "after_pass": true
+    }
+  ],
+  "before": 0,
+  "after": 3
+}

@@ -1,0 +1,82 @@
+{
+  "total": 4,
+  "before": 0,
+  "after": 0,
+  "cases": [
+    {
+      "id": "H01",
+      "paper": "SGC",
+      "page": 3,
+      "number": "(2)",
+      "reference": "h̄_{i}^{(k)}←(1)/(d_{i}+1)h_{i}^{(k-1)}+∑_{j=1}^{n}(a_{ij})/(√((d_{i}+1)(d_{j}+1)))h_{j}^{(k-1)}",
+      "before": [],
+      "before_pass": false,
+      "after": [],
+      "after_pass": false
+    },
+    {
+      "id": "H02",
+      "paper": "SGC",
+      "page": 3,
+      "number": "(3)",
+      "reference": "S=D̃^{-1/2}ÃD̃^{-1/2}",
+      "before": [],
+      "before_pass": false,
+      "after": [
+        {
+          "text": "S = D˜−^{21}A˜D˜−^{21}",
+          "needs_review": false
+        }
+      ],
+      "after_pass": false
+    },
+    {
+      "id": "H03",
+      "paper": "MixHop",
+      "page": 2,
+      "number": "(1)",
+      "reference": "H^{(i+1)}=σ(ÂH^{(i)}W^{(i)})",
+      "before": [
+        {
+          "text": "(i+1) (i) (i)",
+          "needs_review": false
+        }
+      ],
+      "before_pass": false,
+      "after": [
+        {
+          "text": "H^{(i+1)} = σ(A(cid:98)H^{(i)}W^{(i)})",
+          "needs_review": true
+        }
+      ],
+      "after_pass": false
+    },
+    {
+      "id": "H04",
+      "paper": "MixHop",
+      "page": 2,
+      "number": "(2)",
+      "reference": "H^{(i)}={X,if i=0;σ(ÂH^{(i-1)}W^{(i-1)}),if i∈[1..l]}",
+      "before": [
+        {
+          "text": "(i)",
+          "needs_review": false
+        }
+      ],
+      "before_pass": false,
+      "after": [],
+      "after_pass": false
+    }
+  ],
+  "sources": {
+    "SGC": {
+      "url": "https://proceedings.mlr.press/v97/wu19e/wu19e.pdf",
+      "sha256": "4931c982755617dbfebec28c5172131eb205603d5f022ac063ee047ef54e62f6"
+    },
+    "MixHop": {
+      "url": "https://proceedings.mlr.press/v97/abu-el-haija19a/abu-el-haija19a.pdf",
+      "sha256": "10bfc2ad45e1dc770812a8318fcc677504cf2cfc21b8dcdfc710e7e8fde3638e"
+    }
+  },
+  "metric": "Complete selected equation, exact canonical text after whitespace and trailing punctuation normalization"
+}

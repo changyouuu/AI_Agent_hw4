@@ -1,0 +1,20 @@
+[
+  {
+    "task": "84226a8bc9b849c498fbf17db4410d0e",
+    "agent": "PDF Processing",
+    "tool": "extract_page",
+    "elapsed_s": 0.003,
+    "calls": 0,
+    "page": 1,
+    "columns": 1,
+    "blocks": 0
+  },
+  {
+    "task": "84226a8bc9b849c498fbf17db4410d0e",
+    "agent": "Controller",
+    "tool": "stop",
+    "elapsed_s": 0.003,
+    "calls": 0,
+    "reason": "整份 PDF 無可用文字，可能是掃描型 PDF"
+  }
+]

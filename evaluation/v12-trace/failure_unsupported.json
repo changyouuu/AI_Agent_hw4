@@ -1,0 +1,103 @@
+[
+  {
+    "task": "fbd25dba256a426db180c8949ea08e93",
+    "agent": "Controller",
+    "tool": "start_followup",
+    "elapsed_s": 0.0,
+    "calls": 0,
+    "analysis_task_id": "a944d88f51d44e7db83b04fb9141d4a8",
+    "step_fragment_id": 4,
+    "question": "為什麼使用訓練集平均值？"
+  },
+  {
+    "task": "fbd25dba256a426db180c8949ea08e93",
+    "agent": "Retrieval",
+    "tool": "keyword_and_tfidf",
+    "elapsed_s": 0.0,
+    "calls": 0,
+    "scope": "步驟及方法章節",
+    "fragments": [
+      {
+        "id": 3,
+        "page": 2
+      },
+      {
+        "id": 4,
+        "page": 2
+      },
+      {
+        "id": 5,
+        "page": 2
+      }
+    ]
+  },
+  {
+    "task": "fbd25dba256a426db180c8949ea08e93",
+    "agent": "Method Analysis",
+    "tool": "answer",
+    "elapsed_s": 0.0,
+    "calls": 1,
+    "status": "fixture"
+  },
+  {
+    "task": "fbd25dba256a426db180c8949ea08e93",
+    "agent": "Retrieval",
+    "tool": "keyword_and_tfidf",
+    "elapsed_s": 0.0,
+    "calls": 1,
+    "scope": "同篇全文",
+    "fragments": [
+      {
+        "id": 2,
+        "page": 1
+      }
+    ]
+  },
+  {
+    "task": "fbd25dba256a426db180c8949ea08e93",
+    "agent": "Method Analysis",
+    "tool": "answer",
+    "elapsed_s": 0.0,
+    "calls": 2,
+    "status": "fixture"
+  },
+  {
+    "task": "fbd25dba256a426db180c8949ea08e93",
+    "agent": "Evidence Verification",
+    "tool": "check_quote",
+    "elapsed_s": 0.0,
+    "calls": 2,
+    "label": "0",
+    "id": 2,
+    "page": 1,
+    "exact": true,
+    "reason": "source_found"
+  },
+  {
+    "task": "fbd25dba256a426db180c8949ea08e93",
+    "agent": "Evidence Verification",
+    "tool": "check_support",
+    "elapsed_s": 0.0,
+    "calls": 3,
+    "status": "fixture"
+  },
+  {
+    "task": "fbd25dba256a426db180c8949ea08e93",
+    "agent": "Evidence Verification",
+    "tool": "support_result",
+    "elapsed_s": 0.0,
+    "calls": 3,
+    "checked": [
+      "0"
+    ],
+    "supported": []
+  },
+  {
+    "task": "fbd25dba256a426db180c8949ea08e93",
+    "agent": "Controller",
+    "tool": "stop",
+    "elapsed_s": 0.0,
+    "calls": 3,
+    "reason": "同篇論文中找不到足以回答問題的依據"
+  }
+]

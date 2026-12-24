@@ -1,0 +1,164 @@
+{
+  "baseline": "v1.1",
+  "status": "alternate_source_only",
+  "source_sha256": "de0acc436464da9883939897da4f16819098bd54519b155649575e41aaee1fa4",
+  "source_format": "1224x792 bilingual PDF, English left crop (0,0,612,792); not original PDF bytes",
+  "page": 7,
+  "cases": [
+    {
+      "number": "(5)",
+      "reference": "w^{k,ℓ}_{ij}=SoftMax_{j}((Q^{k,ℓ}e^{ℓ}_{i,j}·K^{k,ℓ}e^{ℓ}_{i,k})/(√d_{k}))",
+      "before": [
+        {
+          "text": "查看公式原圖",
+          "needs_review": true,
+          "kind": "編號原圖"
+        },
+        {
+          "text": "w^{k,(cid:96)}_{ij} = SoftMax_{j}",
+          "needs_review": true,
+          "kind": "編號公式"
+        },
+        {
+          "text": "(Q^{k,(cid:96)}e^{(cid:96)}_{i,j} ·K^{k,(cid:96)}e^{(cid:96)}_{i,k})/(√d_{k})",
+          "needs_review": true,
+          "kind": "分式候選"
+        },
+        {
+          "text": "w^{k,(cid:96)}_{ij} SoftMaxj",
+          "needs_review": true,
+          "kind": "算式候選"
+        }
+      ],
+      "before_pass": false,
+      "after": [
+        {
+          "text": "查看公式原圖",
+          "needs_review": true,
+          "kind": "編號原圖"
+        },
+        {
+          "text": "w^{k,(cid:96)}_{ij} = SoftMax_{j}",
+          "needs_review": true,
+          "kind": "編號公式"
+        },
+        {
+          "text": "(Q^{k,(cid:96)}e^{(cid:96)}_{i,j} ·K^{k,(cid:96)}e^{(cid:96)}_{i,k})/(√d_{k})",
+          "needs_review": true,
+          "kind": "分式候選"
+        },
+        {
+          "text": "w^{k,(cid:96)}_{ij} SoftMaxj",
+          "needs_review": true,
+          "kind": "算式候選"
+        }
+      ],
+      "after_pass": false
+    },
+    {
+      "number": "(9)",
+      "reference": "z_{i+1}=W_{i}z_{i}+b_{i}",
+      "before": [
+        {
+          "text": "查看公式原圖",
+          "needs_review": true,
+          "kind": "編號原圖"
+        },
+        {
+          "text": "z_{i+1} = W_{i}z_{i} +b_{i}",
+          "needs_review": true,
+          "kind": "編號公式"
+        }
+      ],
+      "before_pass": true,
+      "after": [
+        {
+          "text": "查看公式原圖",
+          "needs_review": true,
+          "kind": "編號原圖"
+        },
+        {
+          "text": "z_{i+1} = W_{i}z_{i} +b_{i}",
+          "needs_review": true,
+          "kind": "編號公式"
+        }
+      ],
+      "after_pass": true
+    },
+    {
+      "number": "(10)",
+      "reference": "a_{i+1}=g(z_{i+1})",
+      "before": [
+        {
+          "text": "查看公式原圖",
+          "needs_review": true,
+          "kind": "編號原圖"
+        },
+        {
+          "text": "a_{i+1} = g z_{i+1} ",
+          "needs_review": true,
+          "kind": "編號公式"
+        }
+      ],
+      "before_pass": false,
+      "after": [
+        {
+          "text": "查看公式原圖",
+          "needs_review": true,
+          "kind": "編號原圖"
+        },
+        {
+          "text": "a_{i+1} = g z_{i+1} ",
+          "needs_review": true,
+          "kind": "編號公式"
+        }
+      ],
+      "after_pass": false
+    },
+    {
+      "number": "(11)",
+      "reference": "x̂=W_{out}z_{final}+b_{out}",
+      "before": [
+        {
+          "text": "x̂ = W_{out} z_{final} +b_{out} ",
+          "needs_review": false,
+          "kind": "編號公式"
+        }
+      ],
+      "before_pass": true,
+      "after": [
+        {
+          "text": "x̂ = W_{out} z_{final} +b_{out} ",
+          "needs_review": false,
+          "kind": "編號公式"
+        }
+      ],
+      "after_pass": true
+    }
+  ],
+  "partial_example": [
+    {
+      "text": "查看公式原圖",
+      "needs_review": true,
+      "kind": "編號原圖"
+    },
+    {
+      "text": "ê^{(cid:96)+1}_{i,j} = O^{(cid:96)}_{e}(cid:107)_{k}^{H}=_{1}□ w^{k,(cid:96)}_{ij}V^{k,(cid:96)}e^{(cid:96)}_{i,j}□",
+      "needs_review": true,
+      "kind": "編號公式"
+    },
+    {
+      "text": "eˆ^{(cid:96)+1}_{i,j} O^{(cid:96)}_{e}(cid:107)_{k}^{H}=_{1}",
+      "needs_review": true,
+      "kind": "算式候選"
+    },
+    {
+      "text": "k,(cid:96) k,(cid:96) (cid:96)",
+      "needs_review": true,
+      "kind": "算式候選"
+    }
+  ],
+  "before": 2,
+  "after": 2,
+  "total": 4
+}

@@ -1,0 +1,140 @@
+{
+  "initial": [
+    {
+      "task": "320e0cb722a64eb7b56d51e849f24a25",
+      "agent": "Retrieval",
+      "tool": "keyword_and_tfidf",
+      "elapsed_s": 0.0,
+      "calls": 0,
+      "scope": "同篇全文",
+      "fragments": [
+        {
+          "id": 1,
+          "page": 1
+        },
+        {
+          "id": 2,
+          "page": 1
+        },
+        {
+          "id": 3,
+          "page": 2
+        },
+        {
+          "id": 4,
+          "page": 2
+        },
+        {
+          "id": 5,
+          "page": 2
+        },
+        {
+          "id": 6,
+          "page": 2
+        },
+        {
+          "id": 7,
+          "page": 2
+        }
+      ]
+    },
+    {
+      "task": "320e0cb722a64eb7b56d51e849f24a25",
+      "agent": "Method Analysis",
+      "tool": "locate",
+      "elapsed_s": 0.0,
+      "calls": 1,
+      "status": "fixture"
+    },
+    {
+      "task": "320e0cb722a64eb7b56d51e849f24a25",
+      "agent": "Evidence Verification",
+      "tool": "check_quote",
+      "elapsed_s": 0.0,
+      "calls": 1,
+      "label": "location_0",
+      "id": 4,
+      "page": 2,
+      "exact": false,
+      "reason": "invalid_statement_or_quote"
+    },
+    {
+      "task": "320e0cb722a64eb7b56d51e849f24a25",
+      "agent": "Controller",
+      "tool": "wait_for_range",
+      "elapsed_s": 0.0,
+      "calls": 1,
+      "reason": "請指定章節或 PDF 頁碼後再試一次",
+      "accepted_counts": {
+        "what": 0,
+        "why": 0,
+        "how": 0
+      }
+    }
+  ],
+  "retry": [
+    {
+      "task": "7ae5f3bb697d4e85819e419b7a9834b9",
+      "agent": "Retrieval",
+      "tool": "keyword_and_tfidf",
+      "elapsed_s": 0.0,
+      "calls": 0,
+      "scope": "使用者指定範圍",
+      "fragments": [
+        {
+          "id": 3,
+          "page": 2
+        },
+        {
+          "id": 4,
+          "page": 2
+        },
+        {
+          "id": 5,
+          "page": 2
+        },
+        {
+          "id": 6,
+          "page": 2
+        },
+        {
+          "id": 7,
+          "page": 2
+        }
+      ]
+    },
+    {
+      "task": "7ae5f3bb697d4e85819e419b7a9834b9",
+      "agent": "Method Analysis",
+      "tool": "locate",
+      "elapsed_s": 0.0,
+      "calls": 1,
+      "status": "fixture"
+    },
+    {
+      "task": "7ae5f3bb697d4e85819e419b7a9834b9",
+      "agent": "Evidence Verification",
+      "tool": "check_quote",
+      "elapsed_s": 0.0,
+      "calls": 1,
+      "label": "location_0",
+      "id": 4,
+      "page": 2,
+      "exact": false,
+      "reason": "invalid_statement_or_quote"
+    },
+    {
+      "task": "7ae5f3bb697d4e85819e419b7a9834b9",
+      "agent": "Controller",
+      "tool": "stop",
+      "elapsed_s": 0.0,
+      "calls": 1,
+      "reason": "指定範圍內仍找不到可驗證的方法原文",
+      "accepted_counts": {
+        "what": 0,
+        "why": 0,
+        "how": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+test_01_invalid_http_envelope (__main__.Tests.test_01_invalid_http_envelope) ... ok
+test_02_truncated_http_body (__main__.Tests.test_02_truncated_http_body) ... ok
+test_03_retry_then_valid (__main__.Tests.test_03_retry_then_valid) ... ok
+test_04_step_context (__main__.Tests.test_04_step_context) ... ok
+test_05_traditional_output (__main__.Tests.test_05_traditional_output) ... ok
+test_06_last_page_deadline (__main__.Tests.test_06_last_page_deadline) ... ok
+test_07_failed_import_rollback (__main__.Tests.test_07_failed_import_rollback) ... ok
+test_08_interrupted_import_recovery (__main__.Tests.test_08_interrupted_import_recovery) ... ok
+test_09_corrupt_or_missing_pdf_recovery (__main__.Tests.test_09_corrupt_or_missing_pdf_recovery) ... ok
+test_10_chat_trace_link (__main__.Tests.test_10_chat_trace_link) ... ok
+test_11_v11_migration (__main__.Tests.test_11_v11_migration) ... ok
+test_12_failed_import_trace_does_not_create_paper (__main__.Tests.test_12_failed_import_trace_does_not_create_paper) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.453s
+
+OK
